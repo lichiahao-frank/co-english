@@ -1,0 +1,357 @@
+import type { Day } from '../types'
+
+export const day46: Day = {
+  day: 46,
+  title: '三十秒介紹＋邊示範邊講',
+  scene: '展覽攤位，向 Linda 做現場示範',
+  emoji: '🎬',
+  goal: '用三十秒講完 Good Way 在做什麼，再邊做示範邊說明畫面上發生的事。',
+  phrases: [
+    { id: 'd46-1', en: "In thirty seconds, here's what we do.", zh: '三十秒，告訴你我們在做什麼。', note: '展覽上客人時間很短，先講「三十秒」會讓他願意聽。接著只講兩件事：兩款感測器、各管什麼。' },
+    { id: 'd46-2', en: 'My colleague will pretend to fall on this mat.', zh: '我的同事會在這張墊子上假裝跌倒。', note: '示範前先講清楚接下來會發生什麼，客人才不會嚇到。pretend to 是「假裝」。' },
+    { id: 'd46-3', en: 'Please watch the screen on my tablet.', zh: '請看我平板上的畫面。', note: '邊做邊講的時候，用這句把客人的視線帶到螢幕上。' },
+    { id: 'd46-4', en: 'The alert shows up on the dashboard.', zh: '警報會出現在儀表板上。', note: 'dashboard 就是平台的監控畫面。示範時一邊指著畫面一邊說，客人最容易懂。' },
+    { id: 'd46-5', en: 'Does that make sense so far?', zh: '到目前為止，這樣清楚嗎？', note: '每講完一段就問一次，確認客人有跟上，也給他發問的機會。' },
+  ],
+  dialogue: {
+    title: '對 Linda 做跌倒與人體存在的示範',
+    lines: [
+      { who: 'them', en: "Hi, I'm Linda. What do you have here?", zh: '嗨，我是 Linda。你們這裡有什麼？' },
+      { who: 'you', en: "Hi Linda! In thirty seconds, here's what we do. We make two sensors for senior care: one for falls, and one for presence in a room.", zh: '嗨 Linda！三十秒，告訴你我們在做什麼。我們做兩款長照用的感測器：一款偵測跌倒，一款偵測房間裡有沒有人。' },
+      { who: 'them', en: 'Interesting. I work with senior living communities, so falls are a big topic for us.', zh: '有意思。我的工作跟長照住宅社區有關，所以跌倒對我們是很大的議題。' },
+      { who: 'you', en: 'Then let me show you. My colleague will pretend to fall on this mat.', zh: '那我示範給你看。我的同事會在這張墊子上假裝跌倒。' },
+      { who: 'them', en: 'Ha, okay. Go ahead.', zh: '哈，好。請開始。' },
+      { who: 'you', en: 'Please watch the screen on my tablet. This is the room, and everything looks normal.', zh: '請看我平板上的畫面。這是房間，目前一切正常。' },
+      { who: 'them', en: "I can see the room on the screen. Nothing's happening.", zh: '我看得到房間的畫面。目前沒事。' },
+      { who: 'you', en: 'Okay, he is falling now... There. The alert shows up on the dashboard.', zh: '好，他現在跌倒了……看，警報出現在儀表板上了。' },
+      { who: 'them', en: 'Oh, there it is! Do the staff get notified some other way too?', zh: '喔，出現了！工作人員還能用別的方式收到通知嗎？' },
+      { who: 'you', en: 'Yes. The platform can send an email notification, and you can set up who gets notified.', zh: '可以。平台可以寄出 email 通知，也可以設定要通知誰。' },
+      { who: 'them', en: 'Nice. Is there a camera in that device?', zh: '不錯。那個裝置裡有鏡頭嗎？' },
+      { who: 'you', en: 'It processes everything on the device and only sends event and status data. No raw images leave the device.', zh: '它在裝置上處理所有資料，只送出事件與狀態資料，不會送出原始影像。' },
+      { who: 'them', en: 'That is good to hear. Residents care a lot about privacy.', zh: '很高興聽到這個。住民非常在意隱私。' },
+      { who: 'you', en: "Now the other sensor. I'll sit down and stay completely still.", zh: '現在看另一款感測器。我會坐下來，完全不動。' },
+      { who: 'them', en: "Okay... it still says occupied. Even though you aren't moving?", zh: '好……畫面還是顯示有人。你明明沒有動耶？' },
+      { who: 'you', en: 'Yes. It detects people even when they sit still. That is different from conventional motion sensors.', zh: '對。人坐著不動它也偵測得到，這跟一般的動作感應器不一樣。' },
+      { who: 'them', en: "What about a resident's cat? Would that trigger it?", zh: '那住民養的貓呢？會觸發嗎？' },
+      { who: 'you', en: 'It can tell the difference between people and cats or dogs.', zh: '它分得出人和貓、狗的差別。' },
+      { who: 'them', en: 'Impressive. And do both sensors connect to the same platform?', zh: '很厲害。那兩款感測器是接同一個平台嗎？' },
+      { who: 'you', en: 'Yes, both connect to CareCore ADLs. Does that make sense so far?', zh: '是的，兩款都接 CareCore ADLs。到目前為止這樣清楚嗎？' },
+      { who: 'them', en: 'Yes, very clear. How far can the fall sensor see?', zh: '很清楚。那跌倒偵測器可以看多遠？' },
+      { who: 'you', en: 'Up to six meters, under specified installation conditions. I can send you the details.', zh: '在指定的安裝條件下，最遠六公尺。我可以把細節寄給你。' },
+      { who: 'them', en: 'Great, please do. This was really helpful.', zh: '太好了，請寄給我。這真的很有幫助。' },
+      { who: 'you', en: "Thank you, Linda! I'm glad it helped.", zh: '謝謝你，Linda！很高興有幫助。' },
+    ],
+  },
+  quiz: [
+    {
+      q: '示範跌倒的時候，Linda 在哪裡看到警報？',
+      options: ['現場的警報喇叭', 'Linda 的手環', '平板上的儀表板畫面'],
+      answer: 2,
+    },
+    {
+      q: 'Queeni 說感測器怎麼處理資料？',
+      options: ['在裝置上處理，只送事件與狀態資料', '把影像傳到雲端存放', '每天傳影片給客戶'],
+      answer: 0,
+    },
+    {
+      q: 'Queeni 坐著不動時，畫面顯示什麼？',
+      options: ['沒有人', '有人（occupied）', '裝置故障'],
+      answer: 1,
+    },
+    {
+      q: 'Linda 問住民的貓會不會觸發，Queeni 怎麼回答？',
+      options: ['要把貓關起來', '這個要回去查', '它分得出人和貓、狗'],
+      answer: 2,
+    },
+  ],
+  roleplay: {
+    intro: '一位客人 Linda 走進攤位，她在美國一家連鎖長照機構 Maple Grove Senior Living 擔任營運主管。你要先用三十秒介紹 Good Way，再邊示範邊說明：同事假裝跌倒，平板上的平台畫面會出現警報。',
+    start: 'n1',
+    outro: '很棒！示範的訣竅是：先講接下來會發生什麼，再一邊做一邊說，最後問一句「清楚嗎」。Linda 看完畫面，比聽十分鐘介紹還有印象。',
+    nodes: [
+      {
+        id: 'n1',
+        theyEn: "Hi, I'm Linda. What do you have here?",
+        theyZh: '嗨，我是 Linda。你們這裡有什麼？',
+        choices: [
+          { en: "In thirty seconds, here's what we do. Two sensors for senior care: falls and presence.", zh: '三十秒，告訴你我們在做什麼。兩款長照感測器：跌倒與人體存在。', next: 'n2-a' },
+          { en: 'We help care teams know when someone has fallen. Would you like to see?', zh: '我們幫照護團隊知道有人跌倒。你想看看嗎？', next: 'n2-b' },
+          { en: 'Have you got a minute? I can show you a quick demo.', zh: '你有一分鐘嗎？我可以給你看一個簡短的示範。', next: 'n2-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep1' },
+        ],
+      },
+      {
+        id: 'rep1',
+        theyEn: 'Sure! I said: what do you have here, at your booth?',
+        theyZh: '好的！我說的是：你們攤位上有什麼？',
+        choices: [
+          { en: "In thirty seconds, here's what we do. Two sensors for senior care: falls and presence.", zh: '三十秒，告訴你我們在做什麼。兩款長照感測器：跌倒與人體存在。', next: 'n2-a' },
+          { en: 'We help care teams know when someone has fallen. Would you like to see?', zh: '我們幫照護團隊知道有人跌倒。你想看看嗎？', next: 'n2-b' },
+          { en: 'Have you got a minute? I can show you a quick demo.', zh: '你有一分鐘嗎？我可以給你看一個簡短的示範。', next: 'n2-c' },
+        ],
+      },
+      {
+        id: 'n2-a',
+        theyEn: 'Short and clear. I like it. What will I see in this demo?',
+        theyZh: '簡短又清楚，我喜歡。我會在示範裡看到什麼？',
+        choices: [
+          { en: 'My colleague will pretend to fall on this mat. Please watch the screen.', zh: '我的同事會在這張墊子上假裝跌倒。請看畫面。', next: 'n3-a' },
+          { en: 'A fall alert on our platform first, and then the presence sensor.', zh: '先看我們平台上的跌倒警報，再看人體存在感測器。', next: 'n3-b' },
+          { en: 'First, how many communities do you work with? Then I can pick the best demo.', zh: '首先，你服務多少個社區？這樣我可以挑最適合的示範。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n2-b',
+        theyEn: 'Sure, show me. What will I see in this demo?',
+        theyZh: '好啊，給我看看。我會在示範裡看到什麼？',
+        choices: [
+          { en: 'My colleague will pretend to fall on this mat. Please watch the screen.', zh: '我的同事會在這張墊子上假裝跌倒。請看畫面。', next: 'n3-a' },
+          { en: 'A fall alert on our platform first, and then the presence sensor.', zh: '先看我們平台上的跌倒警報，再看人體存在感測器。', next: 'n3-b' },
+          { en: 'First, how many communities do you work with? Then I can pick the best demo.', zh: '首先，你服務多少個社區？這樣我可以挑最適合的示範。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n2-c',
+        theyEn: 'A demo? Sure, I have a few minutes. What will I see in this demo?',
+        theyZh: '示範？好啊，我有幾分鐘。我會在示範裡看到什麼？',
+        choices: [
+          { en: 'My colleague will pretend to fall on this mat. Please watch the screen.', zh: '我的同事會在這張墊子上假裝跌倒。請看畫面。', next: 'n3-a' },
+          { en: 'A fall alert on our platform first, and then the presence sensor.', zh: '先看我們平台上的跌倒警報，再看人體存在感測器。', next: 'n3-b' },
+          { en: 'First, how many communities do you work with? Then I can pick the best demo.', zh: '首先，你服務多少個社區？這樣我可以挑最適合的示範。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n3-a',
+        theyEn: 'Ha, okay. I will watch. The screen just changed! What is that?',
+        theyZh: '哈，好。我會看。（你的同事在墊子上倒下。）畫面剛剛變了！那是什麼？',
+        choices: [
+          { en: 'The alert shows up on the dashboard. That is the CareCore ADLs platform.', zh: '警報出現在儀表板上。那就是 CareCore ADLs 平台。', next: 'n4-a' },
+          { en: 'The platform shows the fall event, and it can send an email too.', zh: '平台會顯示跌倒事件，也可以寄 email。', next: 'n4-b' },
+          { en: 'You can set up notifications, so the right people get the alert.', zh: '你可以設定通知，讓對的人收到警報。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-b',
+        theyEn: 'Two things. Good. The screen just changed! What is that?',
+        theyZh: '兩個東西，很好。（你的同事在墊子上倒下。）畫面剛剛變了！那是什麼？',
+        choices: [
+          { en: 'The alert shows up on the dashboard. That is the CareCore ADLs platform.', zh: '警報出現在儀表板上。那就是 CareCore ADLs 平台。', next: 'n4-a' },
+          { en: 'The platform shows the fall event, and it can send an email too.', zh: '平台會顯示跌倒事件，也可以寄 email。', next: 'n4-b' },
+          { en: 'You can set up notifications, so the right people get the alert.', zh: '你可以設定通知，讓對的人收到警報。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-c',
+        theyEn: 'About forty communities across the U.S. The screen just changed! What is that?',
+        theyZh: '全美大約四十個社區。（你的同事在墊子上倒下。）畫面剛剛變了！那是什麼？',
+        choices: [
+          { en: 'The alert shows up on the dashboard. That is the CareCore ADLs platform.', zh: '警報出現在儀表板上。那就是 CareCore ADLs 平台。', next: 'n4-a' },
+          { en: 'The platform shows the fall event, and it can send an email too.', zh: '平台會顯示跌倒事件，也可以寄 email。', next: 'n4-b' },
+          { en: 'You can set up notifications, so the right people get the alert.', zh: '你可以設定通知，讓對的人收到警報。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n4-a',
+        theyEn: 'Wow, so clear. Wait. Is that device watching us with a camera?',
+        theyZh: '哇，好清楚。等等，那個裝置是用鏡頭在看著我們嗎？',
+        choices: [
+          { en: 'It processes everything on the device and sends only event and status data. No raw images.', zh: '它在裝置上處理所有資料，只送事件與狀態資料，不送原始影像。', next: 'n5-a' },
+          { en: 'Nobody has to wear anything or press any button.', zh: '沒有人需要穿戴任何東西，也不用按任何按鈕。', next: 'n5-b' },
+          { en: 'The platform only receives event and status data, never raw images.', zh: '平台收到的只有事件與狀態資料，不會有原始影像。', next: 'n5-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep4' },
+        ],
+      },
+      {
+        id: 'n4-b',
+        theyEn: 'Email too? Good. Wait. Is that device watching us with a camera?',
+        theyZh: '還有 email？很好。等等，那個裝置是用鏡頭在看著我們嗎？',
+        choices: [
+          { en: 'It processes everything on the device and sends only event and status data. No raw images.', zh: '它在裝置上處理所有資料，只送事件與狀態資料，不送原始影像。', next: 'n5-a' },
+          { en: 'Nobody has to wear anything or press any button.', zh: '沒有人需要穿戴任何東西，也不用按任何按鈕。', next: 'n5-b' },
+          { en: 'The platform only receives event and status data, never raw images.', zh: '平台收到的只有事件與狀態資料，不會有原始影像。', next: 'n5-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep4' },
+        ],
+      },
+      {
+        id: 'n4-c',
+        theyEn: 'Flexible. Nice. Wait. Is that device watching us with a camera?',
+        theyZh: '很有彈性，不錯。等等，那個裝置是用鏡頭在看著我們嗎？',
+        choices: [
+          { en: 'It processes everything on the device and sends only event and status data. No raw images.', zh: '它在裝置上處理所有資料，只送事件與狀態資料，不送原始影像。', next: 'n5-a' },
+          { en: 'Nobody has to wear anything or press any button.', zh: '沒有人需要穿戴任何東西，也不用按任何按鈕。', next: 'n5-b' },
+          { en: 'The platform only receives event and status data, never raw images.', zh: '平台收到的只有事件與狀態資料，不會有原始影像。', next: 'n5-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep4' },
+        ],
+      },
+      {
+        id: 'rep4',
+        theyEn: 'I asked: is that device a camera? Privacy matters to our residents.',
+        theyZh: '我是問：那個裝置是鏡頭嗎？住民很在意隱私。',
+        choices: [
+          { en: 'It processes everything on the device and sends only event and status data. No raw images.', zh: '它在裝置上處理所有資料，只送事件與狀態資料，不送原始影像。', next: 'n5-a' },
+          { en: 'Nobody has to wear anything or press any button.', zh: '沒有人需要穿戴任何東西，也不用按任何按鈕。', next: 'n5-b' },
+          { en: 'The platform only receives event and status data, never raw images.', zh: '平台收到的只有事件與狀態資料，不會有原始影像。', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n5-a',
+        theyEn: "That's what I wanted to hear. What is the second sensor?",
+        theyZh: '這正是我想聽到的。第二款感測器是什麼？',
+        choices: [
+          { en: "Watch: I'm sitting completely still, and it still says occupied.", zh: '請看：我完全坐著不動，它還是顯示有人。', next: 'n6-a' },
+          { en: 'It keeps activity records, so you can see daily patterns over time.', zh: '它會留下活動紀錄，讓你看到長期的日常作息趨勢。', next: 'n6-b' },
+          { en: 'You can set an alert for when nobody has been active for too long.', zh: '你可以設定「太久沒活動」的警報。', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n5-b',
+        theyEn: 'No wearable at all? Residents forget those. What is the second sensor?',
+        theyZh: '完全不用穿戴？住民常常忘記戴。第二款感測器是什麼？',
+        choices: [
+          { en: "Watch: I'm sitting completely still, and it still says occupied.", zh: '請看：我完全坐著不動，它還是顯示有人。', next: 'n6-a' },
+          { en: 'It keeps activity records, so you can see daily patterns over time.', zh: '它會留下活動紀錄，讓你看到長期的日常作息趨勢。', next: 'n6-b' },
+          { en: 'You can set an alert for when nobody has been active for too long.', zh: '你可以設定「太久沒活動」的警報。', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n5-c',
+        theyEn: 'Okay, that is a relief. What is the second sensor?',
+        theyZh: '好，這讓我放心了。第二款感測器是什麼？',
+        choices: [
+          { en: "Watch: I'm sitting completely still, and it still says occupied.", zh: '請看：我完全坐著不動，它還是顯示有人。', next: 'n6-a' },
+          { en: 'It keeps activity records, so you can see daily patterns over time.', zh: '它會留下活動紀錄，讓你看到長期的日常作息趨勢。', next: 'n6-b' },
+          { en: 'You can set an alert for when nobody has been active for too long.', zh: '你可以設定「太久沒活動」的警報。', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n6-a',
+        theyEn: 'Oh! Even when you do not move? My residents have cats. Would a cat confuse it?',
+        theyZh: '喔！你不動也偵測得到？我的住民有養貓。貓會讓它搞混嗎？',
+        choices: [
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n7-a' },
+          { en: 'Good question. Let me check with our engineers about your setup and get back to you.', zh: '好問題。關於你的環境，我跟工程師確認後回覆你。', next: 'n7-b' },
+          { en: 'Do you have cats in every room, or only in common areas?', zh: '貓是每個房間都有，還是只在公共區域？', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-b',
+        theyEn: 'Patterns. Interesting. My residents have cats. Would a cat confuse it?',
+        theyZh: '作息趨勢，有意思。我的住民有養貓。貓會讓它搞混嗎？',
+        choices: [
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n7-a' },
+          { en: 'Good question. Let me check with our engineers about your setup and get back to you.', zh: '好問題。關於你的環境，我跟工程師確認後回覆你。', next: 'n7-b' },
+          { en: 'Do you have cats in every room, or only in common areas?', zh: '貓是每個房間都有，還是只在公共區域？', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-c',
+        theyEn: 'That is valuable for night checks. My residents have cats. Would a cat confuse it?',
+        theyZh: '這對夜間巡房很有價值。我的住民有養貓。貓會讓它搞混嗎？',
+        choices: [
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n7-a' },
+          { en: 'Good question. Let me check with our engineers about your setup and get back to you.', zh: '好問題。關於你的環境，我跟工程師確認後回覆你。', next: 'n7-b' },
+          { en: 'Do you have cats in every room, or only in common areas?', zh: '貓是每個房間都有，還是只在公共區域？', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n7-a',
+        theyEn: 'Good, that is a big plus. How far can the fall sensor see?',
+        theyZh: '很好，這是很大的優點。跌倒偵測器可以看多遠？',
+        choices: [
+          { en: 'Up to six meters, under specified installation conditions.', zh: '在指定的安裝條件下，最遠六公尺。', next: 'n8-a' },
+          { en: "It depends on the installation. I'll send you the exact conditions after the show.", zh: '要看安裝條件。展覽後我寄確切的條件給你。', next: 'n8-b' },
+          { en: 'It is mounted on the wall, powered by USB Type-C, and connects by Wi-Fi.', zh: '它是壁掛式，用 USB Type-C 供電，用 Wi-Fi 連線。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-b',
+        theyEn: 'Okay, please do. How far can the fall sensor see?',
+        theyZh: '好，麻煩你了。跌倒偵測器可以看多遠？',
+        choices: [
+          { en: 'Up to six meters, under specified installation conditions.', zh: '在指定的安裝條件下，最遠六公尺。', next: 'n8-a' },
+          { en: "It depends on the installation. I'll send you the exact conditions after the show.", zh: '要看安裝條件。展覽後我寄確切的條件給你。', next: 'n8-b' },
+          { en: 'It is mounted on the wall, powered by USB Type-C, and connects by Wi-Fi.', zh: '它是壁掛式，用 USB Type-C 供電，用 Wi-Fi 連線。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-c',
+        theyEn: 'Mostly common areas, and a few rooms. How far can the fall sensor see?',
+        theyZh: '大多在公共區域，少數房間也有。跌倒偵測器可以看多遠？',
+        choices: [
+          { en: 'Up to six meters, under specified installation conditions.', zh: '在指定的安裝條件下，最遠六公尺。', next: 'n8-a' },
+          { en: "It depends on the installation. I'll send you the exact conditions after the show.", zh: '要看安裝條件。展覽後我寄確切的條件給你。', next: 'n8-b' },
+          { en: 'It is mounted on the wall, powered by USB Type-C, and connects by Wi-Fi.', zh: '它是壁掛式，用 USB Type-C 供電，用 Wi-Fi 連線。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n8-a',
+        theyEn: 'Good to know. Can the two sensors work together?',
+        theyZh: '知道了。這兩款感測器可以一起運作嗎？',
+        choices: [
+          { en: 'Yes. Both connect to CareCore ADLs. One covers events, the other covers daily life.', zh: '可以。兩款都接 CareCore ADLs。一款管事件，一款管日常。', next: 'n9-a' },
+          { en: 'Yes. You can also connect other systems through the platform API.', zh: '可以。你也可以透過平台 API 串接其他系統。', next: 'n9-b' },
+          { en: 'Yes. Does that make sense so far? Which one matters more for you?', zh: '可以。到目前為止清楚嗎？哪一款對你比較重要？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n8-b',
+        theyEn: 'Please send me those. Can the two sensors work together?',
+        theyZh: '請寄給我。這兩款感測器可以一起運作嗎？',
+        choices: [
+          { en: 'Yes. Both connect to CareCore ADLs. One covers events, the other covers daily life.', zh: '可以。兩款都接 CareCore ADLs。一款管事件，一款管日常。', next: 'n9-a' },
+          { en: 'Yes. You can also connect other systems through the platform API.', zh: '可以。你也可以透過平台 API 串接其他系統。', next: 'n9-b' },
+          { en: 'Yes. Does that make sense so far? Which one matters more for you?', zh: '可以。到目前為止清楚嗎？哪一款對你比較重要？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n8-c',
+        theyEn: 'Simple setup. I like that. Can the two sensors work together?',
+        theyZh: '安裝很簡單，我喜歡。這兩款感測器可以一起運作嗎？',
+        choices: [
+          { en: 'Yes. Both connect to CareCore ADLs. One covers events, the other covers daily life.', zh: '可以。兩款都接 CareCore ADLs。一款管事件，一款管日常。', next: 'n9-a' },
+          { en: 'Yes. You can also connect other systems through the platform API.', zh: '可以。你也可以透過平台 API 串接其他系統。', next: 'n9-b' },
+          { en: 'Yes. Does that make sense so far? Which one matters more for you?', zh: '可以。到目前為止清楚嗎？哪一款對你比較重要？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n9-a',
+        theyEn: 'That makes sense. This was very clear. Thank you!',
+        theyZh: '這很合理。這很清楚。謝謝你！',
+        choices: [
+          { en: 'Thank you for watching, Linda!', zh: '謝謝你看完示範，Linda！', next: null },
+          { en: 'My pleasure. May I have your card?', zh: '我的榮幸。可以給我你的名片嗎？', next: null },
+          { en: 'Glad it helped. Enjoy the rest of the show!', zh: '很高興有幫助。祝你逛展愉快！', next: null },
+        ],
+      },
+      {
+        id: 'n9-b',
+        theyEn: 'We use other systems, so that matters. This was very clear. Thank you!',
+        theyZh: '我們有用別的系統，所以這很重要。這很清楚。謝謝你！',
+        choices: [
+          { en: 'Thank you for watching, Linda!', zh: '謝謝你看完示範，Linda！', next: null },
+          { en: 'My pleasure. May I have your card?', zh: '我的榮幸。可以給我你的名片嗎？', next: null },
+          { en: 'Glad it helped. Enjoy the rest of the show!', zh: '很高興有幫助。祝你逛展愉快！', next: null },
+        ],
+      },
+      {
+        id: 'n9-c',
+        theyEn: 'The fall sensor first, I think. This was very clear. Thank you!',
+        theyZh: '我想先看跌倒偵測器。這很清楚。謝謝你！',
+        choices: [
+          { en: 'Thank you for watching, Linda!', zh: '謝謝你看完示範，Linda！', next: null },
+          { en: 'My pleasure. May I have your card?', zh: '我的榮幸。可以給我你的名片嗎？', next: null },
+          { en: 'Glad it helped. Enjoy the rest of the show!', zh: '很高興有幫助。祝你逛展愉快！', next: null },
+        ],
+      },
+    ],
+  },
+  freeTalk: {
+    prompt: '用英文講 60 秒：先用三十秒介紹 Good Way 的兩款感測器，再說明你會怎麼示範跌倒警報（誰假裝跌倒、客人要看哪裡、畫面會出現什麼）。',
+    hints: ["In thirty seconds, here's what we do.", 'My colleague will pretend to ___.', 'Please watch the ___. The alert shows up on ___.'],
+    seconds: 60,
+  },
+  youtube: {
+    label: '想多聽一點：產品示範的英語',
+    url: 'https://www.youtube.com/results?search_query=product+demo+english+phrases+sales',
+  },
+}

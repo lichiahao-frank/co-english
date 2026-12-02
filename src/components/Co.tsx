@@ -29,7 +29,13 @@ const NOSE = '#c4857f'
 const BLUSH = '#e49a93'
 
 export default function Co({ mood = 'idle', gear = 'none', size = 160, className = '' }: Props) {
-  const showGear = (g: Exclude<BunnyGear, 'none'>) => gear === g || gear === 'all'
+  // 第二個月的裝備疊在第一個月的「全套」上面：all → badge（識別證）→ pro（再加公事包）
+  const level = { none: 0, backpack: 1, camera: 1, sunglasses: 1, all: 2, badge: 3, pro: 4 }[gear]
+  const showGear = (g: Exclude<BunnyGear, 'none'>) => {
+    if (g === 'badge') return level >= 3
+    if (g === 'pro') return level >= 4
+    return gear === g || level >= 2
+  }
   const sleeping = mood === 'sleep'
   const cheering = mood === 'cheer'
   const smiling = mood === 'happy' || cheering
@@ -115,6 +121,29 @@ export default function Co({ mood = 'idle', gear = 'none', size = 160, className
 
         {/* 白色頸環，像圍了一條圍巾 */}
         <ellipse cx="100" cy="117" rx="33" ry="11" fill={FUR_LIGHT} stroke={LINE} strokeWidth="1.5" />
+
+        {/* 展覽識別證：掛在胸前右側 */}
+        {showGear('badge') && (
+          <g>
+            <path d="M112 124 L120 146 M128 121 L124 146" stroke="#3d7fc4" strokeWidth="2.5"
+              fill="none" strokeLinecap="round" />
+            <rect x="112" y="145" width="20" height="25" rx="3" fill="#fff" stroke="#3d7fc4" strokeWidth="2" />
+            <rect x="112" y="145" width="20" height="7" rx="2" fill="#3d7fc4" />
+            <circle cx="122" cy="158" r="3.2" fill="#f2b4bd" />
+            <path d="M116 165 h12" stroke="#b9a8a0" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        )}
+
+        {/* 公事包：放在右腳邊 */}
+        {showGear('pro') && (
+          <g>
+            <path d="M150 162 v-5 a3 3 0 0 1 3 -3 h8 a3 3 0 0 1 3 3 v5" stroke="#6b4a33"
+              strokeWidth="3" fill="none" />
+            <rect x="140" y="161" width="34" height="24" rx="4" fill="#8a5a3c" stroke="#6b4a33" strokeWidth="2" />
+            <path d="M140 170 h34" stroke="#6b4a33" strokeWidth="1.5" />
+            <rect x="153" y="167" width="8" height="6" rx="1.5" fill="#ffd166" />
+          </g>
+        )}
 
         {/* 頭 */}
         <ellipse cx="100" cy="82" rx="43" ry="39" fill={FUR} stroke={LINE} strokeWidth="2" />

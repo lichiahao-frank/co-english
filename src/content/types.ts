@@ -55,6 +55,7 @@ export type Day = {
   dialogue: { title: string; lines: DialogueLine[] }
   quiz: ListeningQuiz[]
   roleplay: Roleplay
-  freeTalk: { prompt: string; hints: string[] }
+  /** seconds：即興要說幾秒，沒寫就是 30 秒 */
+  freeTalk: { prompt: string; hints: string[]; seconds?: number }
   youtube?: { label: string; url: string }
 }

@@ -1,0 +1,356 @@
+import type { Day } from '../types'
+
+export const day47: Day = {
+  day: 47,
+  title: '了解來客、交換名片',
+  scene: '展覽攤位，跟 Linda 聊她的機構與需求',
+  emoji: '🪪',
+  goal: '問出客人是誰、有多大、在找什麼，最後掃識別證或交換名片，並約好後續聯絡。',
+  phrases: [
+    { id: 'd47-1', en: 'Could you tell me a little about your organization?', zh: '可以跟我介紹一下你們的機構嗎？', note: '想了解客人時，先請他聊自己，比急著介紹產品更好。a little 讓問題聽起來很輕鬆。' },
+    { id: 'd47-2', en: 'How many communities do you manage?', zh: '你們管理多少個社區？', note: '問規模可以判斷這位客人的訂單大小。把 communities 換成 sites、stores、locations 都可以。' },
+    { id: 'd47-3', en: 'What are you looking for at the show?', zh: '你這次逛展在找什麼？', note: '一句話問出對方的需求。聽到答案之後，再決定要推哪一款產品。' },
+    { id: 'd47-4', en: 'May I scan your badge?', zh: '我可以掃一下你的識別證嗎？', note: '展覽上很常見的收資料方式。掃之前先問一聲，客人比較放心。' },
+    { id: 'd47-5', en: "I'll follow up with you next week.", zh: '我下週會再跟你聯絡。', note: 'follow up 是業務最常用的字，意思是「後續跟進」。講出一個大概的時間，客人才會期待你的信。換成你的真實安排。' },
+  ],
+  dialogue: {
+    title: '示範後，跟 Linda 聊她的需求並約後續',
+    lines: [
+      { who: 'you', en: 'Linda, thanks for staying. Could you tell me a little about your organization?', zh: 'Linda，謝謝你留下來。可以跟我介紹一下你們的機構嗎？' },
+      { who: 'them', en: "Sure. We're Maple Grove Senior Living, a chain of senior living communities in the U.S.", zh: '當然。我們是 Maple Grove Senior Living，是美國的連鎖長照住宅社區。' },
+      { who: 'you', en: 'That sounds big. How many communities do you manage?', zh: '聽起來規模很大。你們管理多少個社區？' },
+      { who: 'them', en: "About forty communities in six states. I'm the operations director.", zh: '大約四十個社區，分布在六個州。我是營運主管。' },
+      { who: 'you', en: 'Wow. And what are you looking for at the show?', zh: '哇。那你這次逛展在找什麼？' },
+      { who: 'them', en: "Honestly, fall detection that doesn't depend on wearables. Residents take their pendants off.", zh: '老實說，是不用靠穿戴裝置的跌倒偵測。住民會把緊急按鈕項鍊拿下來。' },
+      { who: 'you', en: "I see. With our fall sensor, residents don't wear or press anything.", zh: '我懂了。我們的跌倒偵測器，住民不用穿戴也不用按任何東西。' },
+      { who: 'them', en: "Right, that's why I stopped here. At night, we also worry about residents who haven't moved for a long time.", zh: '對，所以我才停下來。晚上我們也很擔心有住民很久都沒動。' },
+      { who: 'you', en: 'The presence sensor can help there. You can set an inactivity alert for when nobody has been active for too long.', zh: '人體存在感測器可以幫上忙。你可以設定「太久沒活動」的警報。' },
+      { who: 'them', en: 'That is useful. Is it complicated to install?', zh: '很實用。安裝會很複雜嗎？' },
+      { who: 'you', en: 'The fall sensor is wall-mounted, powered by USB Type-C, and uses Wi-Fi. I can send you the installation details.', zh: '跌倒偵測器是壁掛式，用 USB Type-C 供電，用 Wi-Fi 連線。我可以把安裝的資料寄給你。' },
+      { who: 'them', en: 'Okay. And what about cost? We would need many units.', zh: '好。那費用呢？我們需要很多台。' },
+      { who: 'you', en: 'It depends on volume. How many rooms are you thinking about?', zh: '要看數量。你想用在多少個房間？' },
+      { who: 'them', en: 'Maybe one community first, around twenty rooms, as a trial.', zh: '也許先從一個社區開始，大概二十個房間，當作試點。' },
+      { who: 'you', en: "Good. I'll put that in a quotation after the show.", zh: '好。展覽後我會把這個寫進報價單。' },
+      { who: 'them', en: 'Perfect. Who can I talk to about connecting to our own system?', zh: '太好了。要把它連到我們自己的系統，我可以找誰談？' },
+      { who: 'you', en: 'The platform has an API for third-party systems. I can introduce you to my colleague Kevin.', zh: '平台有 API 可以串接第三方系統。我可以介紹我的同事 Kevin 給你。' },
+      { who: 'them', en: 'Great. Should I give you a card?', zh: '太好了。我要給你一張名片嗎？' },
+      { who: 'you', en: 'Yes, please. May I scan your badge too?', zh: '好，麻煩你。我也可以掃一下你的識別證嗎？' },
+      { who: 'them', en: 'Of course. Here you go.', zh: '當然。給你。' },
+      { who: 'you', en: "Thank you. I'll follow up with you next week.", zh: '謝謝。我下週會再跟你聯絡。' },
+      { who: 'them', en: 'Sounds good. Which day?', zh: '好啊。哪一天？' },
+      { who: 'you', en: "Let's say Tuesday, by email first. Is that okay?", zh: '星期二好嗎？先用 email。可以嗎？' },
+      { who: 'them', en: 'Tuesday is fine. Thanks, Queeni.', zh: '星期二可以。謝謝你，Queeni。' },
+    ],
+  },
+  quiz: [
+    {
+      q: 'Linda 在她的機構擔任什麼職位？',
+      options: ['機構的工程師', '營運主管', '展覽主辦人'],
+      answer: 1,
+    },
+    {
+      q: 'Linda 這次逛展主要在找什麼？',
+      options: ['不用住民穿戴的跌倒偵測', '便宜的 USB hub', '一般監視攝影機'],
+      answer: 0,
+    },
+    {
+      q: 'Linda 問到費用，Queeni 怎麼處理？',
+      options: ['馬上報一個價格', '說這個不能談', '問她想用多少，展覽後寄報價單'],
+      answer: 2,
+    },
+    {
+      q: '這段對話最後的下一步是什麼？',
+      options: ['Linda 當場下訂單', 'Queeni 下週二先寄 email 跟進', '雙方約下週見面簽約'],
+      answer: 1,
+    },
+  ],
+  roleplay: {
+    intro: '看完示範，Linda 留在攤位前。她是美國連鎖長照機構 Maple Grove Senior Living 的營運主管。你要問出她的機構、規模和需求，最後交換名片或掃識別證，約好後續聯絡。',
+    start: 'n1',
+    outro: '很好！好的展覽對話是「問多於說」：先問清楚對方是誰、多大、要什麼，再提供對應的資料，最後一定要約好下一步。這樣名片才不會只躺在抽屜裡。',
+    nodes: [
+      {
+        id: 'n1',
+        theyEn: "Hi, I'm Linda. I watched your demo from the aisle.",
+        theyZh: '嗨，我是 Linda。我從走道那邊看了你們的示範。',
+        choices: [
+          { en: 'Nice to meet you, Linda! Could you tell me a little about your organization?', zh: '很高興認識你，Linda！可以跟我介紹一下你們的機構嗎？', next: 'n2-a' },
+          { en: 'Welcome! May I ask which company you are with?', zh: '歡迎！請問你是哪一家公司的？', next: 'n2-b' },
+          { en: 'Hi Linda! I am Queeni. What brings you to the show?', zh: '嗨 Linda！我是 Queeni。你為什麼來逛這個展？', next: 'n2-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep1' },
+        ],
+      },
+      {
+        id: 'rep1',
+        theyEn: "Sure! I said, I'm Linda, and I watched your demo from the aisle.",
+        theyZh: '好的！我說的是，我是 Linda，我從走道那邊看了你們的示範。',
+        choices: [
+          { en: 'Nice to meet you, Linda! Could you tell me a little about your organization?', zh: '很高興認識你，Linda！可以跟我介紹一下你們的機構嗎？', next: 'n2-a' },
+          { en: 'Welcome! May I ask which company you are with?', zh: '歡迎！請問你是哪一家公司的？', next: 'n2-b' },
+          { en: 'Hi Linda! I am Queeni. What brings you to the show?', zh: '嗨 Linda！我是 Queeni。你為什麼來逛這個展？', next: 'n2-c' },
+        ],
+      },
+      {
+        id: 'n2-a',
+        theyEn: 'Sure. I run operations for a senior living chain. We run a lot of buildings, and safety at night is our biggest worry.',
+        theyZh: '好啊。我負責一家長照住宅連鎖機構的營運。我們管很多棟建築，夜間安全是我們最大的擔心。',
+        choices: [
+          { en: 'How many communities do you manage?', zh: '你們管理多少個社區？', next: 'n3-a' },
+          { en: "What's your role there?", zh: '你在那裡的職務是什麼？', next: 'n3-b' },
+          { en: 'What kind of residents do you look after?', zh: '你們照顧的是哪一類住民？', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n2-b',
+        theyEn: 'Maple Grove Senior Living, in the U.S. We run a lot of buildings, and safety at night is our biggest worry.',
+        theyZh: '美國的 Maple Grove Senior Living。我們管很多棟建築，夜間安全是我們最大的擔心。',
+        choices: [
+          { en: 'How many communities do you manage?', zh: '你們管理多少個社區？', next: 'n3-a' },
+          { en: "What's your role there?", zh: '你在那裡的職務是什麼？', next: 'n3-b' },
+          { en: 'What kind of residents do you look after?', zh: '你們照顧的是哪一類住民？', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n2-c',
+        theyEn: 'I am looking for new technology for our communities. We run a lot of buildings, and safety at night is our biggest worry.',
+        theyZh: '我在為我們的社區找新的科技。我們管很多棟建築，夜間安全是我們最大的擔心。',
+        choices: [
+          { en: 'How many communities do you manage?', zh: '你們管理多少個社區？', next: 'n3-a' },
+          { en: "What's your role there?", zh: '你在那裡的職務是什麼？', next: 'n3-b' },
+          { en: 'What kind of residents do you look after?', zh: '你們照顧的是哪一類住民？', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n3-a',
+        theyEn: 'About forty, in six states. Honestly, residents take their pendants off all the time.',
+        theyZh: '大約四十個，分布在六個州。老實說，住民常常把緊急按鈕項鍊拿下來。',
+        choices: [
+          { en: 'What are you looking for at the show?', zh: '你這次逛展在找什麼？', next: 'n4-a' },
+          { en: 'What do you use now to check on residents?', zh: '你們現在用什麼方式關心住民？', next: 'n4-b' },
+          { en: 'Which is more urgent for you: falls or daily checks?', zh: '對你來說哪個比較急：跌倒還是日常確認？', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-b',
+        theyEn: "I'm the operations director. Honestly, residents take their pendants off all the time.",
+        theyZh: '我是營運主管。老實說，住民常常把緊急按鈕項鍊拿下來。',
+        choices: [
+          { en: 'What are you looking for at the show?', zh: '你這次逛展在找什麼？', next: 'n4-a' },
+          { en: 'What do you use now to check on residents?', zh: '你們現在用什麼方式關心住民？', next: 'n4-b' },
+          { en: 'Which is more urgent for you: falls or daily checks?', zh: '對你來說哪個比較急：跌倒還是日常確認？', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-c',
+        theyEn: 'Mostly independent living and assisted living. Honestly, residents take their pendants off all the time.',
+        theyZh: '大多是獨立生活與協助生活的長輩。老實說，住民常常把緊急按鈕項鍊拿下來。',
+        choices: [
+          { en: 'What are you looking for at the show?', zh: '你這次逛展在找什麼？', next: 'n4-a' },
+          { en: 'What do you use now to check on residents?', zh: '你們現在用什麼方式關心住民？', next: 'n4-b' },
+          { en: 'Which is more urgent for you: falls or daily checks?', zh: '對你來說哪個比較急：跌倒還是日常確認？', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n4-a',
+        theyEn: "A fall solution that doesn't depend on wearables. So how would the fall sensor work in a typical room?",
+        theyZh: '一個不用靠穿戴裝置的跌倒偵測方案。那跌倒偵測器在一般房間裡怎麼運作？',
+        choices: [
+          { en: 'It is wall-mounted, powered by USB Type-C, and uses Wi-Fi.', zh: '它是壁掛式，用 USB Type-C 供電，用 Wi-Fi 連線。', next: 'n5-a' },
+          { en: "Residents don't wear or press anything. The sensor detects the fall event.", zh: '住民不用穿戴也不用按任何東西。感測器會偵測跌倒事件。', next: 'n5-b' },
+          { en: 'How big is a typical room? The range depends on installation.', zh: '一般房間有多大？偵測範圍要看安裝條件。', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n4-b',
+        theyEn: 'Staff walk their rounds, and residents wear pendants. So how would the fall sensor work in a typical room?',
+        theyZh: '工作人員巡房，住民則戴著緊急按鈕。那跌倒偵測器在一般房間裡怎麼運作？',
+        choices: [
+          { en: 'It is wall-mounted, powered by USB Type-C, and uses Wi-Fi.', zh: '它是壁掛式，用 USB Type-C 供電，用 Wi-Fi 連線。', next: 'n5-a' },
+          { en: "Residents don't wear or press anything. The sensor detects the fall event.", zh: '住民不用穿戴也不用按任何東西。感測器會偵測跌倒事件。', next: 'n5-b' },
+          { en: 'How big is a typical room? The range depends on installation.', zh: '一般房間有多大？偵測範圍要看安裝條件。', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n4-c',
+        theyEn: 'Falls first. Daily checks second. So how would the fall sensor work in a typical room?',
+        theyZh: '先是跌倒，再來是日常確認。那跌倒偵測器在一般房間裡怎麼運作？',
+        choices: [
+          { en: 'It is wall-mounted, powered by USB Type-C, and uses Wi-Fi.', zh: '它是壁掛式，用 USB Type-C 供電，用 Wi-Fi 連線。', next: 'n5-a' },
+          { en: "Residents don't wear or press anything. The sensor detects the fall event.", zh: '住民不用穿戴也不用按任何東西。感測器會偵測跌倒事件。', next: 'n5-b' },
+          { en: 'How big is a typical room? The range depends on installation.', zh: '一般房間有多大？偵測範圍要看安裝條件。', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n5-a',
+        theyEn: 'Sounds simple enough. I would like to try this in one community first.',
+        theyZh: '聽起來很簡單。我想先在一個社區試試看。',
+        choices: [
+          { en: 'How many rooms are you thinking about?', zh: '你想用在多少個房間？', next: 'n6-a' },
+          { en: 'Great idea. When would you like to start?', zh: '好主意。你想什麼時候開始？', next: 'n6-b' },
+          { en: 'Who would be involved in the trial on your side?', zh: '你們這邊會有哪些人參與試用？', next: 'n6-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep5' },
+        ],
+      },
+      {
+        id: 'n5-b',
+        theyEn: "That's the key for us. I would like to try this in one community first.",
+        theyZh: '這對我們很關鍵。我想先在一個社區試試看。',
+        choices: [
+          { en: 'How many rooms are you thinking about?', zh: '你想用在多少個房間？', next: 'n6-a' },
+          { en: 'Great idea. When would you like to start?', zh: '好主意。你想什麼時候開始？', next: 'n6-b' },
+          { en: 'Who would be involved in the trial on your side?', zh: '你們這邊會有哪些人參與試用？', next: 'n6-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep5' },
+        ],
+      },
+      {
+        id: 'n5-c',
+        theyEn: 'About the size of a studio apartment. I would like to try this in one community first.',
+        theyZh: '大概是一間小套房的大小。我想先在一個社區試試看。',
+        choices: [
+          { en: 'How many rooms are you thinking about?', zh: '你想用在多少個房間？', next: 'n6-a' },
+          { en: 'Great idea. When would you like to start?', zh: '好主意。你想什麼時候開始？', next: 'n6-b' },
+          { en: 'Who would be involved in the trial on your side?', zh: '你們這邊會有哪些人參與試用？', next: 'n6-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep5' },
+        ],
+      },
+      {
+        id: 'rep5',
+        theyEn: 'I said, I would like to try this in one community first.',
+        theyZh: '我說的是，我想先在一個社區試試看。',
+        choices: [
+          { en: 'How many rooms are you thinking about?', zh: '你想用在多少個房間？', next: 'n6-a' },
+          { en: 'Great idea. When would you like to start?', zh: '好主意。你想什麼時候開始？', next: 'n6-b' },
+          { en: 'Who would be involved in the trial on your side?', zh: '你們這邊會有哪些人參與試用？', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n6-a',
+        theyEn: "Around twenty rooms. What about cost? We'd need a lot of units eventually.",
+        theyZh: '大約二十個房間。那費用呢？我們最後會需要很多台。',
+        choices: [
+          { en: "It depends on volume. I'll send you a quotation after the show.", zh: '要看數量。展覽後我會寄報價單給你。', next: 'n7-a' },
+          { en: 'May I have your card first? Then I can prepare it with your numbers.', zh: '可以先給我你的名片嗎？這樣我能依你的數量準備。', next: 'n7-b' },
+          { en: 'Let me check with my manager and get back to you.', zh: '我跟主管確認後再回覆你。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-b',
+        theyEn: "After our budget review, maybe in a few months. What about cost? We'd need a lot of units eventually.",
+        theyZh: '等預算審查之後，也許幾個月後。那費用呢？我們最後會需要很多台。',
+        choices: [
+          { en: "It depends on volume. I'll send you a quotation after the show.", zh: '要看數量。展覽後我會寄報價單給你。', next: 'n7-a' },
+          { en: 'May I have your card first? Then I can prepare it with your numbers.', zh: '可以先給我你的名片嗎？這樣我能依你的數量準備。', next: 'n7-b' },
+          { en: 'Let me check with my manager and get back to you.', zh: '我跟主管確認後再回覆你。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-c',
+        theyEn: "My team and our IT person. What about cost? We'd need a lot of units eventually.",
+        theyZh: '我的團隊和我們的資訊人員。那費用呢？我們最後會需要很多台。',
+        choices: [
+          { en: "It depends on volume. I'll send you a quotation after the show.", zh: '要看數量。展覽後我會寄報價單給你。', next: 'n7-a' },
+          { en: 'May I have your card first? Then I can prepare it with your numbers.', zh: '可以先給我你的名片嗎？這樣我能依你的數量準備。', next: 'n7-b' },
+          { en: 'Let me check with my manager and get back to you.', zh: '我跟主管確認後再回覆你。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n7-a',
+        theyEn: 'Okay, please do. We use our own software for resident records. Can your platform connect to it?',
+        theyZh: '好，麻煩你。我們用自己的軟體管住民資料。你們的平台可以跟它連接嗎？',
+        choices: [
+          { en: 'The platform has an API for third-party systems. I can introduce you to my colleague Kevin.', zh: '平台有 API 可以串接第三方系統。我可以介紹同事 Kevin 給你。', next: 'n8-a' },
+          { en: "That's a good question. Let me check with our engineering team and reply by Friday.", zh: '好問題。我跟工程團隊確認後，週五前回覆你。', next: 'n8-b' },
+          { en: 'May I ask which system you use?', zh: '請問你們用的是哪個系統？', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-b',
+        theyEn: 'Of course. We use our own software for resident records. Can your platform connect to it?',
+        theyZh: '當然。我們用自己的軟體管住民資料。你們的平台可以跟它連接嗎？',
+        choices: [
+          { en: 'The platform has an API for third-party systems. I can introduce you to my colleague Kevin.', zh: '平台有 API 可以串接第三方系統。我可以介紹同事 Kevin 給你。', next: 'n8-a' },
+          { en: "That's a good question. Let me check with our engineering team and reply by Friday.", zh: '好問題。我跟工程團隊確認後，週五前回覆你。', next: 'n8-b' },
+          { en: 'May I ask which system you use?', zh: '請問你們用的是哪個系統？', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-c',
+        theyEn: 'Fine, thank you. We use our own software for resident records. Can your platform connect to it?',
+        theyZh: '好，謝謝。我們用自己的軟體管住民資料。你們的平台可以跟它連接嗎？',
+        choices: [
+          { en: 'The platform has an API for third-party systems. I can introduce you to my colleague Kevin.', zh: '平台有 API 可以串接第三方系統。我可以介紹同事 Kevin 給你。', next: 'n8-a' },
+          { en: "That's a good question. Let me check with our engineering team and reply by Friday.", zh: '好問題。我跟工程團隊確認後，週五前回覆你。', next: 'n8-b' },
+          { en: 'May I ask which system you use?', zh: '請問你們用的是哪個系統？', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n8-a',
+        theyEn: "Good, that's what I need. Okay. How do we stay in touch?",
+        theyZh: '好，這正是我需要的。好。我們要怎麼保持聯絡？',
+        choices: [
+          { en: "May I scan your badge? I'll follow up with you next week.", zh: '我可以掃一下你的識別證嗎？我下週會跟你聯絡。', next: 'n9-a' },
+          { en: "Here's my card. Could I have yours too?", zh: '這是我的名片。我也可以拿你的嗎？', next: 'n9-b' },
+          { en: 'Let us set a short online meeting next week. Which day works for you?', zh: '我們下週約一個簡短的線上會議吧。你哪一天方便？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n8-b',
+        theyEn: 'Okay, thanks. Okay. How do we stay in touch?',
+        theyZh: '好，謝謝。好。我們要怎麼保持聯絡？',
+        choices: [
+          { en: "May I scan your badge? I'll follow up with you next week.", zh: '我可以掃一下你的識別證嗎？我下週會跟你聯絡。', next: 'n9-a' },
+          { en: "Here's my card. Could I have yours too?", zh: '這是我的名片。我也可以拿你的嗎？', next: 'n9-b' },
+          { en: 'Let us set a short online meeting next week. Which day works for you?', zh: '我們下週約一個簡短的線上會議吧。你哪一天方便？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n8-c',
+        theyEn: "I'll email you the name. Okay. How do we stay in touch?",
+        theyZh: '我會用 email 把名稱寄給你。好。我們要怎麼保持聯絡？',
+        choices: [
+          { en: "May I scan your badge? I'll follow up with you next week.", zh: '我可以掃一下你的識別證嗎？我下週會跟你聯絡。', next: 'n9-a' },
+          { en: "Here's my card. Could I have yours too?", zh: '這是我的名片。我也可以拿你的嗎？', next: 'n9-b' },
+          { en: 'Let us set a short online meeting next week. Which day works for you?', zh: '我們下週約一個簡短的線上會議吧。你哪一天方便？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n9-a',
+        theyEn: 'Sure, go ahead. This was very useful. Thank you, Queeni.',
+        theyZh: '好，請掃。這很有幫助。謝謝你，Queeni。',
+        choices: [
+          { en: 'Thank you, Linda! I will follow up soon.', zh: '謝謝你，Linda！我很快會跟你聯絡。', next: null },
+          { en: 'My pleasure. Enjoy the rest of the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'Thank you for your time. Talk soon!', zh: '謝謝你撥時間給我。保持聯絡！', next: null },
+        ],
+      },
+      {
+        id: 'n9-b',
+        theyEn: "Of course. Here's mine. This was very useful. Thank you, Queeni.",
+        theyZh: '當然。這是我的。這很有幫助。謝謝你，Queeni。',
+        choices: [
+          { en: 'Thank you, Linda! I will follow up soon.', zh: '謝謝你，Linda！我很快會跟你聯絡。', next: null },
+          { en: 'My pleasure. Enjoy the rest of the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'Thank you for your time. Talk soon!', zh: '謝謝你撥時間給我。保持聯絡！', next: null },
+        ],
+      },
+      {
+        id: 'n9-c',
+        theyEn: 'Tuesday works for me. This was very useful. Thank you, Queeni.',
+        theyZh: '星期二我可以。這很有幫助。謝謝你，Queeni。',
+        choices: [
+          { en: 'Thank you, Linda! I will follow up soon.', zh: '謝謝你，Linda！我很快會跟你聯絡。', next: null },
+          { en: 'My pleasure. Enjoy the rest of the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'Thank you for your time. Talk soon!', zh: '謝謝你撥時間給我。保持聯絡！', next: null },
+        ],
+      },
+    ],
+  },
+  freeTalk: {
+    prompt: '假設有位客人站在攤位前。用英文講 30 秒：問他的公司、規模和需求，然後說你會怎麼跟進。',
+    hints: ['Could you tell me a little about ___?', 'What are you looking for at the show?', "May I scan your badge? I'll follow up with you ___."],
+  },
+  youtube: {
+    label: '想多聽一點：展覽上怎麼跟客人聊',
+    url: 'https://www.youtube.com/results?search_query=trade+show+small+talk+english+networking',
+  },
+}

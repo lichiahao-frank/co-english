@@ -4,7 +4,7 @@ import Passport from '../components/Passport'
 import { Button, Card, Pill } from '../components/ui'
 import { CONTENT_DAYS, DAYS, getDay } from '../content'
 import { useApp } from '../state/AppContext'
-import { STEP_META, STEPS } from '../state/store'
+import { dayMinutes, monthOfDay, STEP_META, stepMinutes, STEPS, TOTAL_DAYS } from '../state/store'
 
 type Props = {
   onStart: (mini: boolean) => void
@@ -24,13 +24,17 @@ export default function Home({ onStart, onReplay, onOpenPhrases, onOpenSettings 
   // 「今天練過了」跟「這一天練完了」是兩件事：
   // 練完 Day 1 之後首頁會換成 Day 2，這時不能標成已完成。
   const dayDone = Boolean(day && progress.days[day.day]?.completedAt)
+  const minutes = dayMinutes(progress.currentDay)
+  const month = monthOfDay(progress.currentDay)
+  const monthCompleted = completedDays.filter((d) => monthOfDay(d) === month).length
+  const allDone = progress.currentDay >= TOTAL_DAYS && Boolean(progress.days[TOTAL_DAYS]?.completedAt)
 
   const greeting = (() => {
     if (practicedToday) return { mood: 'cheer' as const, text: '今天練完囉！好好休息，明天見～' }
     if (progress.streak >= 3) return { mood: 'happy' as const, text: `連續 ${progress.streak} 天了，你比自己想的更有毅力。` }
     if (progress.streak === 0 && completedDays.length > 0) return { mood: 'idle' as const, text: '你回來了！不用補進度，從今天重新開始就好。' }
     if (completedDays.length === 0) return { mood: 'happy' as const, text: '第一天！我們慢慢來，說錯都沒關係。' }
-    return { mood: 'idle' as const, text: '準備好了嗎？今天只要 20 分鐘。' }
+    return { mood: 'idle' as const, text: `準備好了嗎？今天只要 ${minutes} 分鐘。` }
   })()
 
   const nextStage = stage.next
@@ -87,13 +91,13 @@ export default function Home({ onStart, onReplay, onOpenPhrases, onOpenSettings 
             {STEPS.map((s) => (
               <span key={s} className="text-[13px] bg-cream-deep text-ink-soft
                 px-2.5 py-1 rounded-lg">
-                {STEP_META[s].emoji} {STEP_META[s].label} {STEP_META[s].minutes}′
+                {STEP_META[s].emoji} {STEP_META[s].label} {stepMinutes(s, day.day)}′
               </span>
             ))}
           </div>
 
           <Button full onClick={() => onStart(false)}>
-            {dayDone ? '再練一次（20 分鐘）' : '開始今天的練習（20 分鐘）'}
+            {dayDone ? `再練一次（${minutes} 分鐘）` : `開始今天的練習（${minutes} 分鐘）`}
           </Button>
           <button
             type="button"
@@ -106,7 +110,7 @@ export default function Home({ onStart, onReplay, onOpenPhrases, onOpenSettings 
         </Card>
       ) : (
         <Card className="mb-4 text-center">
-          <p className="text-[17px] font-bold mb-1">🎉 第一週的內容你全部練完了！</p>
+          <p className="text-[17px] font-bold mb-1">🎉 目前的內容你全部練完了！</p>
           <p className="text-[15px] text-ink-soft mb-4">
             Day {CONTENT_DAYS + 1} 之後的課程還在準備中。
             這幾天可以回去重練任何一天，或翻翻句型小抄。
@@ -119,21 +123,22 @@ export default function Home({ onStart, onReplay, onOpenPhrases, onOpenSettings 
       <Card className="mb-4">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-extrabold text-[17px]">
-            {city.emoji} 旅行護照
+            {city.emoji} {month === 1 ? '旅行護照' : '業務護照'}
           </h3>
           <span className="text-[14px] text-ink-soft">
-            {completedDays.length} / 30 天
+            {month > 1 && `第 ${month} 個月・`}{monthCompleted} / 30 天
           </span>
         </div>
         <Passport
           completedDays={completedDays}
           currentDay={progress.currentDay}
+          month={month}
           playableDays={DAYS.filter((d) => d.day <= progress.currentDay).map((d) => d.day)}
           onPickDay={(d) => onReplay(d)}
           compact
         />
         <p className="text-[13px] text-ink-soft mt-3">
-          目前在 {city.name} {city.en}
+          {allDone ? '兩個月全部練完了！想練哪一天都可以回去重練。' : `目前在 ${city.name} ${city.en}`}
         </p>
         {completedDays.length > 0 && (
           <button
@@ -170,7 +175,7 @@ export default function Home({ onStart, onReplay, onOpenPhrases, onOpenSettings 
                 </div>
               </>
             ) : (
-              <p className="text-[13px] text-ink-soft">裝備全部收集完成，你們準備好出發了！</p>
+              <p className="text-[13px] text-ink-soft">裝備全部收集完成，出差、開會、顧攤位都沒問題了！</p>
             )}
           </div>
         </div>

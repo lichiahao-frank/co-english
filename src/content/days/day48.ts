@@ -1,0 +1,356 @@
+import type { Day } from '../types'
+
+export const day48: Day = {
+  day: 48,
+  title: '展覽常見問題快答',
+  scene: '展覽攤位，好幾位客人輪流發問',
+  emoji: '💬',
+  goal: '被問到價格、跟動作感應器比較、交期時，能快速又得體地回答；不知道的就說確認後回覆。',
+  phrases: [
+    { id: 'd48-1', en: 'It depends on volume. May I have your card?', zh: '這要看數量。可以給我你的名片嗎？', note: '客人一開口問價錢，不要報數字。先說「看數量」，再順勢要名片，這是展覽上最標準的做法。' },
+    { id: 'd48-2', en: "I'll send you a quotation after the show.", zh: '展覽結束後我會寄報價單給你。', note: 'quotation 就是報價單。給一個「展覽後」的時間點，客人就不會覺得你在迴避。' },
+    { id: 'd48-3', en: 'Unlike conventional motion sensors, it works when people sit still.', zh: '跟一般的動作感應器不同，人坐著不動它也偵測得到。', note: '客人最常問的比較題。只跟「一般動作感應器」比，不要點名其他品牌。' },
+    { id: 'd48-4', en: 'Let me check the schedule and get back to you.', zh: '我確認一下時程，再回覆你。', note: '客人問能不能出貨、什麼時候到，你手上沒資料時用。不要亂承諾日期。' },
+    { id: 'd48-5', en: "That's a great question. I'll check and reply by Friday.", zh: '這是個好問題。我確認後在週五前回覆你。', note: '遇到官網沒寫的問題（認證、保固、規格細節）用這句。一定要講出回覆時間，換成你真實能做到的日期。' },
+  ],
+  dialogue: {
+    title: '攤位上好幾位客人輪流發問',
+    lines: [
+      { who: 'them', en: 'Excuse me, how much does it cost?', zh: '不好意思，這個多少錢？' },
+      { who: 'you', en: 'Good question. It depends on volume. May I have your card?', zh: '好問題。這要看數量。可以給我你的名片嗎？' },
+      { who: 'them', en: "Sure. We'd start with a few hundred units, maybe.", zh: '好。我們可能先買幾百台。' },
+      { who: 'you', en: "Thanks, Ben. I'll send you a quotation after the show.", zh: '謝謝你，Ben。展覽結束後我會寄報價單給你。' },
+      { who: 'them', en: 'Great. Oh, my colleague Maria has a question too.', zh: '太好了。喔，我的同事 Maria 也有問題。' },
+      { who: 'them', en: 'Hi, I am Maria. We already use motion sensors. Why is this different?', zh: '嗨，我是 Maria。我們已經在用動作感應器了。這個哪裡不一樣？' },
+      { who: 'you', en: 'Unlike conventional motion sensors, it works when people sit still.', zh: '跟一般的動作感應器不同，人坐著不動它也偵測得到。' },
+      { who: 'them', en: 'So no more mistakes when someone is just sitting and reading?', zh: '所以有人只是坐著看書，就不會再判斷錯了？' },
+      { who: 'you', en: 'It detects people even when they sit still. It detects a person within one second, and an empty room within three seconds.', zh: '人坐著不動它也偵測得到。它一秒內偵測到有人，三秒內偵測到房間沒人。' },
+      { who: 'them', en: 'Impressive. And how accurate is it?', zh: '很厲害。那準確度如何？' },
+      { who: 'you', en: 'For the presence sensor, the false alarm rate is below three percent.', zh: '人體存在感測器的誤報率低於百分之三。' },
+      { who: 'them', en: 'Good. Hi, I am Raj. Can I buy these now? Do you have them in stock?', zh: '很好。嗨，我是 Raj。我現在可以買嗎？有現貨嗎？' },
+      { who: 'you', en: "I don't have the delivery schedule with me. Let me check the schedule and get back to you.", zh: '我手邊沒有交貨時程。我確認一下時程，再回覆你。' },
+      { who: 'them', en: 'Okay. Do you have CE certification for Europe?', zh: '好。你們有歐洲的 CE 認證嗎？' },
+      { who: 'you', en: "That's a great question. I'll check and reply by Friday.", zh: '這是個好問題。我確認後在週五前回覆你。' },
+      { who: 'them', en: 'Fine. Can it detect several people in one room?', zh: '好。它可以偵測同一個房間裡的好幾個人嗎？' },
+      { who: 'you', en: 'Good question. Let me check with our engineers and send you the answer.', zh: '好問題。我跟工程師確認後，把答案寄給你。' },
+      { who: 'them', en: 'Thanks. What if my residents have a dog?', zh: '謝謝。那如果住民有養狗呢？' },
+      { who: 'you', en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。' },
+      { who: 'them', en: 'And how far does the fall sensor reach?', zh: '那跌倒偵測器可以看多遠？' },
+      { who: 'you', en: 'Up to six meters, under specified installation conditions.', zh: '在指定的安裝條件下，最遠六公尺。' },
+      { who: 'them', en: 'Perfect. Can I leave my card for the quotation?', zh: '太好了。我可以留名片給你寄報價單嗎？' },
+      { who: 'you', en: "Of course. I'll send you a quotation after the show.", zh: '當然。展覽結束後我會寄報價單給你。' },
+      { who: 'them', en: 'Thanks, you were very clear!', zh: '謝謝，你講得很清楚！' },
+    ],
+  },
+  quiz: [
+    {
+      q: 'Ben 問價格，Queeni 怎麼回答？',
+      options: ['說一個大概的價格', '說要看數量，請他留名片，展覽後寄報價單', '請他去官網查'],
+      answer: 1,
+    },
+    {
+      q: 'Maria 問跟一般動作感應器的差別，重點是什麼？',
+      options: ['價格比較便宜', '不需要用電', '人靜止不動也偵測得到'],
+      answer: 2,
+    },
+    {
+      q: 'Raj 問現貨與認證，Queeni 怎麼處理？',
+      options: ['說會確認時程與認證後回覆', '保證下週就能出貨', '說這個產品不需要認證'],
+      answer: 0,
+    },
+    {
+      q: 'Queeni 說人體存在感測器的誤報率是多少？',
+      options: ['低於 30%', '完全沒有誤報', '低於 3%'],
+      answer: 2,
+    },
+  ],
+  roleplay: {
+    intro: '攤位忽然變得很熱鬧，客人一個接一個丟問題：多少錢、跟一般動作感應器有什麼不同、能不能馬上出貨。你要快速、得體地回答；不知道的，就說確認後回覆，並把價格與交期導向「留名片、展覽後寄報價單」。',
+    start: 'n1',
+    outro: '很棒！快問快答的秘訣是：知道的，用一句話答完；不確定的，不猜，講出你什麼時候回覆。展覽上這樣做，客人反而更信任你。',
+    nodes: [
+      {
+        id: 'n1',
+        theyEn: 'Excuse me, how much does it cost?',
+        theyZh: '不好意思，這個多少錢？',
+        choices: [
+          { en: 'It depends on volume. May I have your card?', zh: '這要看數量。可以給我你的名片嗎？', next: 'n2-a' },
+          { en: 'It depends on the quantity. How many units do you need?', zh: '這要看數量。你需要多少台？', next: 'n2-b' },
+          { en: "I'll send you a quotation after the show. What's your email?", zh: '展覽結束後我會寄報價單給你。你的 email 是什麼？', next: 'n2-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep1' },
+        ],
+      },
+      {
+        id: 'rep1',
+        theyEn: 'Sure! I asked: how much does it cost?',
+        theyZh: '好的！我問的是：這個多少錢？',
+        choices: [
+          { en: 'It depends on volume. May I have your card?', zh: '這要看數量。可以給我你的名片嗎？', next: 'n2-a' },
+          { en: 'It depends on the quantity. How many units do you need?', zh: '這要看數量。你需要多少台？', next: 'n2-b' },
+          { en: "I'll send you a quotation after the show. What's your email?", zh: '展覽結束後我會寄報價單給你。你的 email 是什麼？', next: 'n2-c' },
+        ],
+      },
+      {
+        id: 'n2-a',
+        theyEn: 'Sure, here it is. How is this different from a normal motion sensor?',
+        theyZh: '好，給你。這跟一般的動作感應器有什麼不同？',
+        choices: [
+          { en: 'Unlike conventional motion sensors, it works when people sit still.', zh: '跟一般的動作感應器不同，人坐著不動它也偵測得到。', next: 'n3-a' },
+          { en: 'Conventional motion sensors need movement. This one can also tell people from pets.', zh: '一般動作感應器需要有動作。這個還分得出人和寵物。', next: 'n3-b' },
+          { en: 'Which sensor do you use now? Then I can explain better.', zh: '你現在用哪一種感應器？這樣我可以解釋得更清楚。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n2-b',
+        theyEn: 'Maybe two hundred in the first year. How is this different from a normal motion sensor?',
+        theyZh: '第一年大概兩百台。這跟一般的動作感應器有什麼不同？',
+        choices: [
+          { en: 'Unlike conventional motion sensors, it works when people sit still.', zh: '跟一般的動作感應器不同，人坐著不動它也偵測得到。', next: 'n3-a' },
+          { en: 'Conventional motion sensors need movement. This one can also tell people from pets.', zh: '一般動作感應器需要有動作。這個還分得出人和寵物。', next: 'n3-b' },
+          { en: 'Which sensor do you use now? Then I can explain better.', zh: '你現在用哪一種感應器？這樣我可以解釋得更清楚。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n2-c',
+        theyEn: "It's on my badge. How is this different from a normal motion sensor?",
+        theyZh: '在我的識別證上。這跟一般的動作感應器有什麼不同？',
+        choices: [
+          { en: 'Unlike conventional motion sensors, it works when people sit still.', zh: '跟一般的動作感應器不同，人坐著不動它也偵測得到。', next: 'n3-a' },
+          { en: 'Conventional motion sensors need movement. This one can also tell people from pets.', zh: '一般動作感應器需要有動作。這個還分得出人和寵物。', next: 'n3-b' },
+          { en: 'Which sensor do you use now? Then I can explain better.', zh: '你現在用哪一種感應器？這樣我可以解釋得更清楚。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n3-a',
+        theyEn: "Oh, that's a big difference. Can I buy these today? Do you have them in stock?",
+        theyZh: '喔，這差很多。我今天可以買嗎？有現貨嗎？',
+        choices: [
+          { en: 'Let me check the schedule and get back to you.', zh: '我確認一下時程，再回覆你。', next: 'n4-a' },
+          { en: "I don't have the delivery schedule with me. I'll ask my team after the show.", zh: '我手邊沒有交貨時程。展覽後我會問我的團隊。', next: 'n4-b' },
+          { en: "May I have your card? I'll reply by Friday.", zh: '可以給我你的名片嗎？我週五前回覆你。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-b',
+        theyEn: 'Pets too? Nice. Can I buy these today? Do you have them in stock?',
+        theyZh: '連寵物也分得出來？不錯。我今天可以買嗎？有現貨嗎？',
+        choices: [
+          { en: 'Let me check the schedule and get back to you.', zh: '我確認一下時程，再回覆你。', next: 'n4-a' },
+          { en: "I don't have the delivery schedule with me. I'll ask my team after the show.", zh: '我手邊沒有交貨時程。展覽後我會問我的團隊。', next: 'n4-b' },
+          { en: "May I have your card? I'll reply by Friday.", zh: '可以給我你的名片嗎？我週五前回覆你。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-c',
+        theyEn: 'Basic motion sensors. They miss people who sit still. Can I buy these today? Do you have them in stock?',
+        theyZh: '一般的動作感應器。人坐著不動它就偵測不到。我今天可以買嗎？有現貨嗎？',
+        choices: [
+          { en: 'Let me check the schedule and get back to you.', zh: '我確認一下時程，再回覆你。', next: 'n4-a' },
+          { en: "I don't have the delivery schedule with me. I'll ask my team after the show.", zh: '我手邊沒有交貨時程。展覽後我會問我的團隊。', next: 'n4-b' },
+          { en: "May I have your card? I'll reply by Friday.", zh: '可以給我你的名片嗎？我週五前回覆你。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n4-a',
+        theyEn: 'Okay. When can I expect your answer? Does it have CE or FCC certification?',
+        theyZh: '好。我什麼時候可以收到你的回覆？它有 CE 或 FCC 認證嗎？',
+        choices: [
+          { en: "That's a great question. I'll check and reply by Friday.", zh: '這是個好問題。我確認後在週五前回覆你。', next: 'n5-a' },
+          { en: "I'll send you the datasheet with all the specs.", zh: '我會把含所有規格的資料表寄給你。', next: 'n5-b' },
+          { en: "Which country do you plan to sell in? I'll check what applies.", zh: '你打算在哪個國家銷售？我會確認適用什麼規定。', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n4-b',
+        theyEn: 'Fine, please do. Does it have CE or FCC certification?',
+        theyZh: '好，麻煩你。它有 CE 或 FCC 認證嗎？',
+        choices: [
+          { en: "That's a great question. I'll check and reply by Friday.", zh: '這是個好問題。我確認後在週五前回覆你。', next: 'n5-a' },
+          { en: "I'll send you the datasheet with all the specs.", zh: '我會把含所有規格的資料表寄給你。', next: 'n5-b' },
+          { en: "Which country do you plan to sell in? I'll check what applies.", zh: '你打算在哪個國家銷售？我會確認適用什麼規定。', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n4-c',
+        theyEn: 'Sure, here you go. Does it have CE or FCC certification?',
+        theyZh: '好，給你。它有 CE 或 FCC 認證嗎？',
+        choices: [
+          { en: "That's a great question. I'll check and reply by Friday.", zh: '這是個好問題。我確認後在週五前回覆你。', next: 'n5-a' },
+          { en: "I'll send you the datasheet with all the specs.", zh: '我會把含所有規格的資料表寄給你。', next: 'n5-b' },
+          { en: "Which country do you plan to sell in? I'll check what applies.", zh: '你打算在哪個國家銷售？我會確認適用什麼規定。', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n5-a',
+        theyEn: 'Thank you. Can it detect several people in one room?',
+        theyZh: '謝謝你。它可以偵測同一個房間裡的好幾個人嗎？',
+        choices: [
+          { en: 'Good question. Let me check with our engineers and send you the answer.', zh: '好問題。我跟工程師確認後，把答案寄給你。', next: 'n6-a' },
+          { en: "I don't want to guess. May I check with our engineering team first?", zh: '我不想隨便猜。可以讓我先跟工程團隊確認嗎？', next: 'n6-b' },
+          { en: 'What situation do you have in mind: a shared room or a living room?', zh: '你想的是什麼情境：雙人房還是客廳？', next: 'n6-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep5' },
+        ],
+      },
+      {
+        id: 'n5-b',
+        theyEn: 'Great, please send it. Can it detect several people in one room?',
+        theyZh: '好，請寄給我。它可以偵測同一個房間裡的好幾個人嗎？',
+        choices: [
+          { en: 'Good question. Let me check with our engineers and send you the answer.', zh: '好問題。我跟工程師確認後，把答案寄給你。', next: 'n6-a' },
+          { en: "I don't want to guess. May I check with our engineering team first?", zh: '我不想隨便猜。可以讓我先跟工程團隊確認嗎？', next: 'n6-b' },
+          { en: 'What situation do you have in mind: a shared room or a living room?', zh: '你想的是什麼情境：雙人房還是客廳？', next: 'n6-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep5' },
+        ],
+      },
+      {
+        id: 'n5-c',
+        theyEn: 'Germany and the Netherlands. Can it detect several people in one room?',
+        theyZh: '德國和荷蘭。它可以偵測同一個房間裡的好幾個人嗎？',
+        choices: [
+          { en: 'Good question. Let me check with our engineers and send you the answer.', zh: '好問題。我跟工程師確認後，把答案寄給你。', next: 'n6-a' },
+          { en: "I don't want to guess. May I check with our engineering team first?", zh: '我不想隨便猜。可以讓我先跟工程團隊確認嗎？', next: 'n6-b' },
+          { en: 'What situation do you have in mind: a shared room or a living room?', zh: '你想的是什麼情境：雙人房還是客廳？', next: 'n6-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep5' },
+        ],
+      },
+      {
+        id: 'rep5',
+        theyEn: 'I asked: can it detect several people in one room?',
+        theyZh: '我問的是：它可以偵測同一個房間裡的好幾個人嗎？',
+        choices: [
+          { en: 'Good question. Let me check with our engineers and send you the answer.', zh: '好問題。我跟工程師確認後，把答案寄給你。', next: 'n6-a' },
+          { en: "I don't want to guess. May I check with our engineering team first?", zh: '我不想隨便猜。可以讓我先跟工程團隊確認嗎？', next: 'n6-b' },
+          { en: 'What situation do you have in mind: a shared room or a living room?', zh: '你想的是什麼情境：雙人房還是客廳？', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n6-a',
+        theyEn: 'Okay, thanks. My residents have a dog. Will that cause false alarms?',
+        theyZh: '好，謝謝。我的住民有養狗。這會造成誤報嗎？',
+        choices: [
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n7-a' },
+          { en: "The presence sensor's false alarm rate is below three percent.", zh: '人體存在感測器的誤報率低於百分之三。', next: 'n7-b' },
+          { en: 'It detects a person within one second, and an empty room within three seconds.', zh: '它一秒內偵測到有人，三秒內偵測到房間沒人。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-b',
+        theyEn: 'Good. I prefer a correct answer. My residents have a dog. Will that cause false alarms?',
+        theyZh: '好。我比較想要正確的答案。我的住民有養狗。這會造成誤報嗎？',
+        choices: [
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n7-a' },
+          { en: "The presence sensor's false alarm rate is below three percent.", zh: '人體存在感測器的誤報率低於百分之三。', next: 'n7-b' },
+          { en: 'It detects a person within one second, and an empty room within three seconds.', zh: '它一秒內偵測到有人，三秒內偵測到房間沒人。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-c',
+        theyEn: 'A shared room. My residents have a dog. Will that cause false alarms?',
+        theyZh: '雙人房。我的住民有養狗。這會造成誤報嗎？',
+        choices: [
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n7-a' },
+          { en: "The presence sensor's false alarm rate is below three percent.", zh: '人體存在感測器的誤報率低於百分之三。', next: 'n7-b' },
+          { en: 'It detects a person within one second, and an empty room within three seconds.', zh: '它一秒內偵測到有人，三秒內偵測到房間沒人。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n7-a',
+        theyEn: 'Good. That is a relief. How far can the fall sensor reach?',
+        theyZh: '很好，我放心了。跌倒偵測器可以看多遠？',
+        choices: [
+          { en: 'Up to six meters, under specified installation conditions.', zh: '在指定的安裝條件下，最遠六公尺。', next: 'n8-a' },
+          { en: "It depends on the installation. I'll send you the details.", zh: '要看安裝條件。我會把細節寄給你。', next: 'n8-b' },
+          { en: 'It is wall-mounted and uses Wi-Fi. How big is your room?', zh: '它是壁掛式，用 Wi-Fi 連線。你的房間有多大？', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-b',
+        theyEn: 'Below three percent. Good. How far can the fall sensor reach?',
+        theyZh: '低於百分之三，很好。跌倒偵測器可以看多遠？',
+        choices: [
+          { en: 'Up to six meters, under specified installation conditions.', zh: '在指定的安裝條件下，最遠六公尺。', next: 'n8-a' },
+          { en: "It depends on the installation. I'll send you the details.", zh: '要看安裝條件。我會把細節寄給你。', next: 'n8-b' },
+          { en: 'It is wall-mounted and uses Wi-Fi. How big is your room?', zh: '它是壁掛式，用 Wi-Fi 連線。你的房間有多大？', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-c',
+        theyEn: "That's quick. How far can the fall sensor reach?",
+        theyZh: '好快。跌倒偵測器可以看多遠？',
+        choices: [
+          { en: 'Up to six meters, under specified installation conditions.', zh: '在指定的安裝條件下，最遠六公尺。', next: 'n8-a' },
+          { en: "It depends on the installation. I'll send you the details.", zh: '要看安裝條件。我會把細節寄給你。', next: 'n8-b' },
+          { en: 'It is wall-mounted and uses Wi-Fi. How big is your room?', zh: '它是壁掛式，用 Wi-Fi 連線。你的房間有多大？', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n8-a',
+        theyEn: 'Good to know. I have to go now. Can I leave my card for the quotation?',
+        theyZh: '知道了。我得走了。我可以留名片讓你寄報價單嗎？',
+        choices: [
+          { en: "Of course. I'll send you a quotation after the show.", zh: '當然。展覽結束後我會寄報價單給你。', next: 'n9-a' },
+          { en: 'Yes, please. May I scan your badge too?', zh: '好，麻煩你。我也可以掃一下你的識別證嗎？', next: 'n9-b' },
+          { en: "Sure. What's the best email, and when should I send it?", zh: '好。哪個 email 最好，什麼時候寄給你比較好？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n8-b',
+        theyEn: 'Please do. I have to go now. Can I leave my card for the quotation?',
+        theyZh: '請寄給我。我得走了。我可以留名片讓你寄報價單嗎？',
+        choices: [
+          { en: "Of course. I'll send you a quotation after the show.", zh: '當然。展覽結束後我會寄報價單給你。', next: 'n9-a' },
+          { en: 'Yes, please. May I scan your badge too?', zh: '好，麻煩你。我也可以掃一下你的識別證嗎？', next: 'n9-b' },
+          { en: "Sure. What's the best email, and when should I send it?", zh: '好。哪個 email 最好，什麼時候寄給你比較好？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n8-c',
+        theyEn: 'About a normal bedroom. I have to go now. Can I leave my card for the quotation?',
+        theyZh: '大概一般臥室的大小。我得走了。我可以留名片讓你寄報價單嗎？',
+        choices: [
+          { en: "Of course. I'll send you a quotation after the show.", zh: '當然。展覽結束後我會寄報價單給你。', next: 'n9-a' },
+          { en: 'Yes, please. May I scan your badge too?', zh: '好，麻煩你。我也可以掃一下你的識別證嗎？', next: 'n9-b' },
+          { en: "Sure. What's the best email, and when should I send it?", zh: '好。哪個 email 最好，什麼時候寄給你比較好？', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n9-a',
+        theyEn: 'Thanks. Thanks, you were very clear!',
+        theyZh: '謝謝。謝謝，你講得很清楚！',
+        choices: [
+          { en: 'My pleasure. Enjoy the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'Thank you! Talk to you soon.', zh: '謝謝你！很快再聯絡。', next: null },
+          { en: 'Thanks for stopping by!', zh: '謝謝你過來看看！', next: null },
+        ],
+      },
+      {
+        id: 'n9-b',
+        theyEn: 'Sure. Thanks, you were very clear!',
+        theyZh: '好。謝謝，你講得很清楚！',
+        choices: [
+          { en: 'My pleasure. Enjoy the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'Thank you! Talk to you soon.', zh: '謝謝你！很快再聯絡。', next: null },
+          { en: 'Thanks for stopping by!', zh: '謝謝你過來看看！', next: null },
+        ],
+      },
+      {
+        id: 'n9-c',
+        theyEn: 'Next week is fine. Thanks, you were very clear!',
+        theyZh: '下週就可以。謝謝，你講得很清楚！',
+        choices: [
+          { en: 'My pleasure. Enjoy the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'Thank you! Talk to you soon.', zh: '謝謝你！很快再聯絡。', next: null },
+          { en: 'Thanks for stopping by!', zh: '謝謝你過來看看！', next: null },
+        ],
+      },
+    ],
+  },
+  freeTalk: {
+    prompt: '想像客人連續問你三個問題：多少錢、跟一般動作感應器哪裡不同、現在能不能出貨。用英文回答（30 秒內），不知道的就說你會確認後回覆。',
+    hints: ['It depends on volume. May I have ___?', 'Unlike conventional motion sensors, ___.', 'Let me check and get back to you by ___.'],
+  },
+  youtube: {
+    label: '想多聽一點：處理客人的問題',
+    url: 'https://www.youtube.com/results?search_query=answering+customer+questions+english+sales+booth',
+  },
+}

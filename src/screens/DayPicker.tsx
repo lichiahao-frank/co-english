@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, Card, Pill } from '../components/ui'
 import { DAYS } from '../content'
+import { dayMinutes } from '../state/store'
 import { useApp } from '../state/AppContext'
 
 type Props = {
@@ -14,6 +15,11 @@ export default function DayPicker({ onPick, onBack }: Props) {
   const [mini, setMini] = useState(false)
   // 只列走到過的天：這裡是「回去」重練，不是提前偷看後面的課
   const days = DAYS.filter((d) => d.day <= progress.currentDay)
+  // 兩個月共 60 天：最近這個月放上面，比較常回去練的是最近學的
+  const months = [
+    { n: 2, label: '第二個月・業務英語', list: days.filter((d) => d.day > 30) },
+    { n: 1, label: '第一個月・旅遊英語', list: days.filter((d) => d.day <= 30) },
+  ].filter((m) => m.list.length > 0)
 
   return (
     <div className="min-h-dvh max-w-md mx-auto px-5 py-6 pb-12">
@@ -39,7 +45,7 @@ export default function DayPicker({ onPick, onBack }: Props) {
       {/* 要練多久 */}
       <div className="flex gap-2 mb-5">
         {[
-          { v: false, label: '完整 20 分鐘' },
+          { v: false, label: '完整版' },
           { v: true, label: '迷你 8 分鐘' },
         ].map((opt) => (
           <button
@@ -57,29 +63,39 @@ export default function DayPicker({ onPick, onBack }: Props) {
         ))}
       </div>
 
-      <div className="flex flex-col gap-3">
-        {days.map((d) => {
-          const rec = progress.days[d.day]
-          return (
-            <button
-              key={d.day}
-              type="button"
-              onClick={() => onPick(d.day, mini)}
-              className="text-left w-full"
-            >
-              <Card className="active:bg-pink-wash">
-                <div className="flex items-center gap-2 mb-1.5">
-                  <Pill tone="sky">Day {d.day}</Pill>
-                  <Pill tone="grape">{d.emoji} {d.scene}</Pill>
-                  {rec?.completedAt && <Pill tone="leaf">✓ 練過了</Pill>}
-                </div>
-                <p className="text-[17px] font-extrabold leading-snug">{d.title}</p>
-                <p className="text-[14px] text-ink-soft mt-0.5">{d.goal}</p>
-              </Card>
-            </button>
-          )
-        })}
-      </div>
+      {months.map((m) => (
+        <section key={m.n} className="mb-6">
+          {months.length > 1 && (
+            <h2 className="text-[15px] font-bold text-ink-soft mb-2">{m.label}</h2>
+          )}
+          <div className="flex flex-col gap-3">
+            {m.list.map((d) => {
+            const rec = progress.days[d.day]
+            return (
+              <button
+                key={d.day}
+                type="button"
+                onClick={() => onPick(d.day, mini)}
+                className="text-left w-full"
+              >
+                <Card className="active:bg-pink-wash">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <Pill tone="sky">Day {d.day}</Pill>
+                    <Pill tone="grape">{d.emoji} {d.scene}</Pill>
+                    {rec?.completedAt && <Pill tone="leaf">✓ 練過了</Pill>}
+                  </div>
+                  <p className="text-[17px] font-extrabold leading-snug">{d.title}</p>
+                  <p className="text-[14px] text-ink-soft mt-0.5">{d.goal}</p>
+                  <p className="text-[13px] text-ink-soft/80 mt-1">
+                    {mini ? '迷你 8 分鐘' : `完整 ${dayMinutes(d.day)} 分鐘`}
+                  </p>
+                </Card>
+              </button>
+            )
+            })}
+          </div>
+        </section>
+      ))}
 
       <Button full variant="soft" className="mt-6" onClick={onBack}>回首頁</Button>
     </div>

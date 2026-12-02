@@ -29,11 +29,45 @@ import { day27 } from './days/day27'
 import { day28 } from './days/day28'
 import { day29 } from './days/day29'
 import { day30 } from './days/day30'
+import { day31 } from './days/day31'
+import { day32 } from './days/day32'
+import { day33 } from './days/day33'
+import { day34 } from './days/day34'
+import { day35 } from './days/day35'
+import { day36 } from './days/day36'
+import { day37 } from './days/day37'
+import { day38 } from './days/day38'
+import { day39 } from './days/day39'
+import { day40 } from './days/day40'
+import { day41 } from './days/day41'
+import { day42 } from './days/day42'
+import { day43 } from './days/day43'
+import { day44 } from './days/day44'
+import { day45 } from './days/day45'
+import { day46 } from './days/day46'
+import { day47 } from './days/day47'
+import { day48 } from './days/day48'
+import { day49 } from './days/day49'
+import { day50 } from './days/day50'
+import { day51 } from './days/day51'
+import { day52 } from './days/day52'
+import { day53 } from './days/day53'
+import { day54 } from './days/day54'
+import { day55 } from './days/day55'
+import { day56 } from './days/day56'
+import { day57 } from './days/day57'
+import { day58 } from './days/day58'
+import { day59 } from './days/day59'
+import { day60 } from './days/day60'
 
 export const DAYS: Day[] = [day01, day02, day03, day04, day05, day06, day07,
   day08, day09, day10, day11, day12, day13, day14,
   day15, day16, day17, day18, day19, day20, day21,
   day22, day23, day24, day25, day26, day27, day28, day29, day30,
+  day31, day32, day33, day34, day35, day36, day37,
+  day38, day39, day40, day41, day42, day43, day44,
+  day45, day46, day47, day48, day49, day50, day51,
+  day52, day53, day54, day55, day56, day57, day58, day59, day60,
 ]
 
 /** 已經寫好內容的天數。還沒寫到的天，首頁會顯示「敬請期待」而不是壞掉。 */

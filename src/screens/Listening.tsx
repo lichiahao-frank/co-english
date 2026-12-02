@@ -19,7 +19,11 @@ export default function Listening({ day, onDone }: { day: Day; onDone: () => voi
   const [playCount, setPlayCount] = useState(0)
   const [qIndex, setQIndex] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
+  /** 下一句要播第幾句。第二個月的對話很長，暫停後要能從原處接著聽 */
+  const [pos, setPos] = useState(0)
   const stopRef = useRef(false)
+  const total = day.dialogue.lines.length
+  const paused = !playing && pos > 0 && pos < total
 
   const stopPlayback = () => {
     stopRef.current = true
@@ -27,23 +31,37 @@ export default function Listening({ day, onDone }: { day: Day; onDone: () => voi
     setPlaying(false)
   }
 
+  const playFrom = async (start: number) => {
+    stopRef.current = false
+    setPlaying(true)
+    if (start === 0) setPlayCount((c) => c + 1)
+    for (let i = start; i < total; i++) {
+      if (stopRef.current) return
+      setPos(i)
+      const line = day.dialogue.lines[i]
+      // 兩個說話者用不同音高，耳朵比較容易分辨誰在講
+      await tts.speak(line.en, { pitch: line.who === 'you' ? 1.18 : 0.92 })
+      if (stopRef.current) return
+      await sleep(320)
+    }
+    setPos(total)
+    setPlaying(false)
+  }
+
+  /** 播放中按＝暫停；暫停中按＝從原處繼續；播完了按＝從頭再聽 */
   const playAll = async () => {
     if (playing) {
       stopPlayback()
       return
     }
-    stopRef.current = false
-    setPlaying(true)
-    setPlayCount((c) => c + 1)
-    for (const line of day.dialogue.lines) {
-      if (stopRef.current) break
-      // 兩個說話者用不同音高，耳朵比較容易分辨誰在講
-      await tts.speak(line.en, { pitch: line.who === 'you' ? 1.18 : 0.92 })
-      if (stopRef.current) break
-      await sleep(320)
-    }
-    setPlaying(false)
+    await playFrom(paused ? pos : 0)
   }
+
+  const playLabel = playing
+    ? '⏸ 暫停'
+    : paused
+      ? `▶ 繼續播放（第 ${pos + 1} 句）`
+      : playCount === 0 ? '▶ 播放對話' : '🔁 再聽一次'
 
   /* ---------- 盲聽 ---------- */
   if (phase === 'blind') {
@@ -58,10 +76,35 @@ export default function Listening({ day, onDone }: { day: Day; onDone: () => voi
           <p className="text-[19px] font-extrabold mb-6">
             {day.emoji} {day.dialogue.title}
           </p>
+          {total >= 15 && playCount === 0 && (
+            <p className="text-[14px] text-ink-soft -mt-4 mb-5">
+              今天的對話比較長（{total} 句），可以隨時暫停，再從原處接著聽。
+            </p>
+          )}
           <Button full variant={playing ? 'soft' : 'primary'} onClick={() => void playAll()}>
-            {playing ? '⏸ 停止播放' : playCount === 0 ? '▶ 播放對話' : '🔁 再聽一次'}
+            {playLabel}
           </Button>
-          {playCount > 0 && (
+          {paused && (
+            <button
+              type="button"
+              onClick={() => void playFrom(0)}
+              className="w-full mt-2 min-h-[44px] text-[15px] text-ink-soft rounded-2xl active:bg-cream-deep"
+            >
+              ⏮ 從頭播放
+            </button>
+          )}
+          {(playing || paused) && (
+            <div className="mt-4">
+              <div className="h-1.5 bg-cream-deep rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-sky rounded-full transition-all duration-300"
+                  style={{ width: `${((pos + (playing ? 1 : 0)) / total) * 100}%` }}
+                />
+              </div>
+              <p className="text-[13px] text-ink-soft mt-1.5">第 {pos + 1} / {total} 句</p>
+            </div>
+          )}
+          {playCount > 0 && !playing && !paused && (
             <p className="text-[14px] text-ink-soft mt-3">已經聽了 {playCount} 次</p>
           )}
         </Card>
@@ -156,7 +199,7 @@ export default function Listening({ day, onDone }: { day: Day; onDone: () => voi
           onClick={() => void playAll()}
           className="text-[15px] text-ink-soft min-h-[44px]"
         >
-          {playing ? '⏸ 停止' : '🔁 再聽一次對話'}
+          {playing ? '⏸ 暫停' : paused ? `▶ 繼續播放（第 ${pos + 1} 句）` : '🔁 再聽一次對話'}
         </button>
       </div>
     )

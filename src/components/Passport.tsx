@@ -1,5 +1,5 @@
-/** 護照集章：30 格，每完成一天蓋一個章。每 7 天換一座城市。 */
-import { CITIES } from '../state/store'
+/** 護照集章：一次顯示一個月的 30 格，每完成一天蓋一個章。每 7 天換一座城市。 */
+import { CITIES, monthOfDay } from '../state/store'
 
 type Props = {
   completedDays: number[]
@@ -8,6 +8,8 @@ type Props = {
   playableDays?: number[]
   onPickDay?: (day: number) => void
   compact?: boolean
+  /** 要顯示第幾個月；沒給就看 currentDay 在哪個月 */
+  month?: number
 }
 
 function cityIndexForDay(day: number): number {
@@ -26,18 +28,19 @@ const STAMP_TONES = [
 ]
 
 export default function Passport({
-  completedDays, currentDay, playableDays, onPickDay, compact,
+  completedDays, currentDay, playableDays, onPickDay, compact, month,
 }: Props) {
   const done = new Set(completedDays)
   const playable = new Set(playableDays ?? [])
-  const days = Array.from({ length: 30 }, (_, i) => i + 1)
+  const first = ((month ?? monthOfDay(currentDay)) - 1) * 30 + 1
+  const days = Array.from({ length: 30 }, (_, i) => first + i)
 
   return (
     <div className={`grid gap-1.5 ${compact ? 'grid-cols-10' : 'grid-cols-6'}`}>
       {days.map((d) => {
         const isDone = done.has(d)
         const isToday = d === currentDay && !isDone
-        const tone = STAMP_TONES[cityIndexForDay(d)]
+        const tone = STAMP_TONES[cityIndexForDay(d) % STAMP_TONES.length]
         const canPick = Boolean(onPickDay) && playable.has(d)
         return (
           <button

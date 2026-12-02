@@ -1,0 +1,345 @@
+import type { Day } from '../types'
+
+export const day50: Day = {
+  day: 50,
+  title: '同時招呼兩組客人',
+  scene: '展覽攤位很忙，兩位客人同時需要你',
+  emoji: '🎪',
+  goal: '請客人稍等、把技術問題轉給同事，並得體地結束每一段對話。',
+  phrases: [
+    { id: 'd50-1', en: "Could you give me one moment? I'll be right with you.", zh: '可以請你等我一下嗎？我馬上來。', note: '攤位很忙時，別讓客人乾等。講完這句，再看著對方點個頭，他就知道你有看到他。' },
+    { id: 'd50-2', en: 'Thanks for waiting.', zh: '謝謝你的等待。', note: '回頭招呼等待的客人時第一句就說。短短三個字，客人會覺得被尊重。' },
+    { id: 'd50-3', en: "I'll introduce you to Kevin, our engineer, by email.", zh: '我會用 email 把你介紹給我們的工程師 Kevin。', note: '技術問題不確定就轉介，比亂答好。這句話同時給了「誰」和「怎麼聯絡」。Kevin 換成你真實的同事。' },
+    { id: 'd50-4', en: 'It was great talking with you.', zh: '跟你聊天很愉快。', note: '結束對話時用，聽起來比 Bye 更有溫度，客人會記得你。' },
+    { id: 'd50-5', en: 'Thank you for stopping by.', zh: '謝謝你過來看看。', note: '送客最標準的一句。後面可以加上 Enjoy the show!。' },
+  ],
+  dialogue: {
+    title: '兩位客人同時來，請其中一位稍等',
+    lines: [
+      { who: 'them', en: 'Hi, I have a few questions about the fall sensor.', zh: '嗨，我有幾個關於跌倒偵測器的問題。' },
+      { who: 'you', en: 'Sure! What would you like to know?', zh: '當然！你想知道什麼？' },
+      { who: 'them', en: 'How does it detect a fall, and what is inside?', zh: '它怎麼偵測跌倒？裡面是什麼？' },
+      { who: 'you', en: 'It uses Edge AI on the device. It sends only event and status data.', zh: '它在裝置上用 Edge AI 處理。只送出事件與狀態資料。' },
+      { who: 'them', en: 'Excuse me, is this where I can get information about the presence sensor?', zh: '不好意思，在這裡可以了解人體存在感測器嗎？' },
+      { who: 'you', en: "Yes, it is! Could you give me one moment? I'll be right with you.", zh: '是的！可以請你等我一下嗎？我馬上來。' },
+      { who: 'them', en: "No problem. I'll wait here.", zh: '沒問題。我在這裡等。' },
+      { who: 'you', en: 'Thanks. Tom, sorry about that. Please go on.', zh: '謝謝。Tom，不好意思。請繼續。' },
+      { who: 'them', en: 'What processor does it use, and what is the exact method?', zh: '它用什麼處理器？確切的偵測方法是什麼？' },
+      { who: 'you', en: "Those are technical details. I'll introduce you to Kevin, our engineer, by email.", zh: '這些是技術細節。我會用 email 把你介紹給我們的工程師 Kevin。' },
+      { who: 'them', en: 'Perfect. Here is my card.', zh: '太好了。這是我的名片。' },
+      { who: 'you', en: 'Thank you. It was great talking with you, Tom.', zh: '謝謝。跟你聊天很愉快，Tom。' },
+      { who: 'them', en: 'You too. Bye!', zh: '你也是。再見！' },
+      { who: 'you', en: 'Thanks for waiting, Sara. Sorry about that.', zh: '謝謝你的等待，Sara。不好意思。' },
+      { who: 'them', en: "That's okay. I run a small care home. What does the presence sensor do?", zh: '沒關係。我經營一家小型的照護之家。人體存在感測器是做什麼的？' },
+      { who: 'you', en: 'It tells you if someone is in the room, even when they sit still.', zh: '它能告訴你房間裡有沒有人，就算人坐著不動也一樣。' },
+      { who: 'them', en: "Can it send an alert if someone doesn't move for a long time?", zh: '如果有人很久都沒動，它可以發出警報嗎？' },
+      { who: 'you', en: 'Yes. You can set an inactivity alert on the platform.', zh: '可以。你可以在平台上設定「太久沒活動」的警報。' },
+      { who: 'them', en: 'Nice. Can I take some information home?', zh: '不錯。我可以帶一些資料回去嗎？' },
+      { who: 'you', en: "Of course. Here's my card. I'll also email you the details.", zh: '當然。這是我的名片。我也會用 email 寄細節給你。' },
+      { who: 'them', en: 'Great. Can I give you my email address?', zh: '太好了。我可以給你我的 email 嗎？' },
+      { who: 'you', en: 'Please do. I will write it down.', zh: '請說。我會記下來。' },
+      { who: 'them', en: 'Thank you. This was very helpful.', zh: '謝謝你。這真的很有幫助。' },
+      { who: 'you', en: 'Thank you for stopping by, Sara.', zh: '謝謝你過來看看，Sara。' },
+    ],
+  },
+  quiz: [
+    {
+      q: 'Queeni 為什麼請 Sara 稍等？',
+      options: ['她要去吃午餐', 'Tom 的問題還沒回答完', '展覽快結束了'],
+      answer: 1,
+    },
+    {
+      q: 'Tom 問到處理器等技術細節，Queeni 怎麼處理？',
+      options: ['憑印象猜一個答案', '說這是公司機密', '用 email 介紹工程師 Kevin 給他'],
+      answer: 2,
+    },
+    {
+      q: 'Sara 是做什麼的？',
+      options: ['經營一家小型照護之家', '德國的安裝商', '電子產品的採購'],
+      answer: 0,
+    },
+    {
+      q: 'Sara 問「很久沒動可以警報嗎」，Queeni 怎麼說？',
+      options: ['目前沒有這個功能', '可以在平台上設定「太久沒活動」警報', '要另外加購才有'],
+      answer: 1,
+    },
+  ],
+  roleplay: {
+    intro: '攤位忽然很忙：Tom 想問跌倒偵測器的技術問題，Sara 也同時走過來。你要請他們稍等、把太技術的問題轉給同事 Kevin，並且得體地結束每一段對話。',
+    start: 'n1',
+    outro: '你做到了！忙的時候最重要的三件事：讓每個人知道你看到他了、不會的就轉介而不是亂答、每一段都好好說再見。客人不會介意等，只會介意被忽略。',
+    nodes: [
+      {
+        id: 'n1',
+        theyEn: 'Tom: Hi, I have some questions about the fall sensor. Sara: Excuse me, I need some information too.',
+        theyZh: 'Tom：嗨，我有一些關於跌倒偵測器的問題。 Sara：不好意思，我也需要一些資料。',
+        choices: [
+          { en: "Could you give me one moment? I'll be right with you.", zh: '可以請你們等我一下嗎？我馬上來。', next: 'n2-a' },
+          { en: 'Welcome, both! Tom, may I help you first? Sara, please look around.', zh: '兩位歡迎！Tom，我先為你服務好嗎？Sara，請先看看。', next: 'n2-b' },
+          { en: "Hi! Please take a look at the demo on the table. I'll be with you in a minute.", zh: '嗨！請先看看桌上的示範。我一分鐘就來。', next: 'n2-c' },
+        ],
+      },
+      {
+        id: 'n2-a',
+        theyEn: "No problem, we'll wait. Tom: How does the fall sensor detect a fall, and what processor is inside?",
+        theyZh: '沒問題，我們等。Tom：跌倒偵測器怎麼偵測跌倒？裡面用什麼處理器？',
+        choices: [
+          { en: "It processes everything on the device with Edge AI. I'll introduce you to Kevin, our engineer, by email.", zh: '它用 Edge AI 在裝置上處理所有資料。我會用 email 把你介紹給我們的工程師 Kevin。', next: 'n3-a' },
+          { en: "I don't want to guess the technical details. May I ask Kevin, our engineer, to reply by email?", zh: '技術細節我不想亂猜。可以請我們的工程師 Kevin 用 email 回覆你嗎？', next: 'n3-b' },
+          { en: 'Edge AI on the device detects people, posture, and falls. For the processor, let me check and reply by Friday.', zh: '裝置上的 Edge AI 會偵測人、姿勢和跌倒。處理器的部分，我確認後週五前回覆。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n2-b',
+        theyEn: 'Sure, thank you. Tom: How does the fall sensor detect a fall, and what processor is inside?',
+        theyZh: '好的，謝謝。Tom：跌倒偵測器怎麼偵測跌倒？裡面用什麼處理器？',
+        choices: [
+          { en: "It processes everything on the device with Edge AI. I'll introduce you to Kevin, our engineer, by email.", zh: '它用 Edge AI 在裝置上處理所有資料。我會用 email 把你介紹給我們的工程師 Kevin。', next: 'n3-a' },
+          { en: "I don't want to guess the technical details. May I ask Kevin, our engineer, to reply by email?", zh: '技術細節我不想亂猜。可以請我們的工程師 Kevin 用 email 回覆你嗎？', next: 'n3-b' },
+          { en: 'Edge AI on the device detects people, posture, and falls. For the processor, let me check and reply by Friday.', zh: '裝置上的 Edge AI 會偵測人、姿勢和跌倒。處理器的部分，我確認後週五前回覆。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n2-c',
+        theyEn: "Okay, we'll look around. Tom: How does the fall sensor detect a fall, and what processor is inside?",
+        theyZh: '好，我們先看看。Tom：跌倒偵測器怎麼偵測跌倒？裡面用什麼處理器？',
+        choices: [
+          { en: "It processes everything on the device with Edge AI. I'll introduce you to Kevin, our engineer, by email.", zh: '它用 Edge AI 在裝置上處理所有資料。我會用 email 把你介紹給我們的工程師 Kevin。', next: 'n3-a' },
+          { en: "I don't want to guess the technical details. May I ask Kevin, our engineer, to reply by email?", zh: '技術細節我不想亂猜。可以請我們的工程師 Kevin 用 email 回覆你嗎？', next: 'n3-b' },
+          { en: 'Edge AI on the device detects people, posture, and falls. For the processor, let me check and reply by Friday.', zh: '裝置上的 Edge AI 會偵測人、姿勢和跌倒。處理器的部分，我確認後週五前回覆。', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n3-a',
+        theyEn: 'Perfect, please do. Here is my card. Can you send me the information?',
+        theyZh: '太好了，麻煩你。這是我的名片。你可以寄資料給我嗎？',
+        choices: [
+          { en: "It was great talking with you, Tom. I'll send the details.", zh: '跟你聊天很愉快，Tom。我會寄細節給你。', next: 'n4-a' },
+          { en: 'Thank you for stopping by, Tom. Enjoy the show!', zh: '謝謝你過來看看，Tom。祝你逛展愉快！', next: 'n4-b' },
+          { en: 'Thank you! May I scan your badge too?', zh: '謝謝！我也可以掃一下你的識別證嗎？', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-b',
+        theyEn: 'Yes, that is better. Here is my card. Can you send me the information?',
+        theyZh: '好，這樣比較好。這是我的名片。你可以寄資料給我嗎？',
+        choices: [
+          { en: "It was great talking with you, Tom. I'll send the details.", zh: '跟你聊天很愉快，Tom。我會寄細節給你。', next: 'n4-a' },
+          { en: 'Thank you for stopping by, Tom. Enjoy the show!', zh: '謝謝你過來看看，Tom。祝你逛展愉快！', next: 'n4-b' },
+          { en: 'Thank you! May I scan your badge too?', zh: '謝謝！我也可以掃一下你的識別證嗎？', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-c',
+        theyEn: 'Okay, thanks. Here is my card. Can you send me the information?',
+        theyZh: '好，謝謝。這是我的名片。你可以寄資料給我嗎？',
+        choices: [
+          { en: "It was great talking with you, Tom. I'll send the details.", zh: '跟你聊天很愉快，Tom。我會寄細節給你。', next: 'n4-a' },
+          { en: 'Thank you for stopping by, Tom. Enjoy the show!', zh: '謝謝你過來看看，Tom。祝你逛展愉快！', next: 'n4-b' },
+          { en: 'Thank you! May I scan your badge too?', zh: '謝謝！我也可以掃一下你的識別證嗎？', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n4-a',
+        theyEn: 'Thanks, bye! Sara: Thanks for letting me wait. I run a small care home. What does the presence sensor do?',
+        theyZh: '謝謝，再見！Sara：謝謝你讓我等。我經營一家小型照護之家。人體存在感測器是做什麼的？',
+        choices: [
+          { en: 'Thanks for waiting, Sara. It tells you if someone is in the room, even when they sit still.', zh: '謝謝你的等待，Sara。它能告訴你房間裡有沒有人，就算人坐著不動。', next: 'n5-a' },
+          { en: 'Sorry for the wait. It detects if a room has someone in it. How many residents do you look after?', zh: '抱歉讓你久等。它偵測房間裡有沒有人。你照顧多少住民？', next: 'n5-b' },
+          { en: 'Thanks for waiting! What worries you more: safety or daily routines?', zh: '謝謝你的等待！你比較擔心什麼：安全，還是日常作息？', next: 'n5-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep4' },
+        ],
+      },
+      {
+        id: 'n4-b',
+        theyEn: 'You too! Sara: Thanks for letting me wait. I run a small care home. What does the presence sensor do?',
+        theyZh: '你也是！Sara：謝謝你讓我等。我經營一家小型照護之家。人體存在感測器是做什麼的？',
+        choices: [
+          { en: 'Thanks for waiting, Sara. It tells you if someone is in the room, even when they sit still.', zh: '謝謝你的等待，Sara。它能告訴你房間裡有沒有人，就算人坐著不動。', next: 'n5-a' },
+          { en: 'Sorry for the wait. It detects if a room has someone in it. How many residents do you look after?', zh: '抱歉讓你久等。它偵測房間裡有沒有人。你照顧多少住民？', next: 'n5-b' },
+          { en: 'Thanks for waiting! What worries you more: safety or daily routines?', zh: '謝謝你的等待！你比較擔心什麼：安全，還是日常作息？', next: 'n5-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep4' },
+        ],
+      },
+      {
+        id: 'n4-c',
+        theyEn: 'Sure, go ahead. Sara: Thanks for letting me wait. I run a small care home. What does the presence sensor do?',
+        theyZh: '好，請掃。Sara：謝謝你讓我等。我經營一家小型照護之家。人體存在感測器是做什麼的？',
+        choices: [
+          { en: 'Thanks for waiting, Sara. It tells you if someone is in the room, even when they sit still.', zh: '謝謝你的等待，Sara。它能告訴你房間裡有沒有人，就算人坐著不動。', next: 'n5-a' },
+          { en: 'Sorry for the wait. It detects if a room has someone in it. How many residents do you look after?', zh: '抱歉讓你久等。它偵測房間裡有沒有人。你照顧多少住民？', next: 'n5-b' },
+          { en: 'Thanks for waiting! What worries you more: safety or daily routines?', zh: '謝謝你的等待！你比較擔心什麼：安全，還是日常作息？', next: 'n5-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep4' },
+        ],
+      },
+      {
+        id: 'rep4',
+        theyEn: 'I asked: what does the presence sensor do? I run a small care home.',
+        theyZh: '我問的是：人體存在感測器是做什麼的？我經營一家小型照護之家。',
+        choices: [
+          { en: 'Thanks for waiting, Sara. It tells you if someone is in the room, even when they sit still.', zh: '謝謝你的等待，Sara。它能告訴你房間裡有沒有人，就算人坐著不動。', next: 'n5-a' },
+          { en: 'Sorry for the wait. It detects if a room has someone in it. How many residents do you look after?', zh: '抱歉讓你久等。它偵測房間裡有沒有人。你照顧多少住民？', next: 'n5-b' },
+          { en: 'Thanks for waiting! What worries you more: safety or daily routines?', zh: '謝謝你的等待！你比較擔心什麼：安全，還是日常作息？', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n5-a',
+        theyEn: 'That is very useful. Does it send pictures of my residents somewhere?',
+        theyZh: '這很實用。它會把住民的照片傳到哪裡去嗎？',
+        choices: [
+          { en: 'No. It processes everything on the device and sends only event and status data.', zh: '不會。它在裝置上處理所有資料，只送出事件與狀態資料。', next: 'n6-a' },
+          { en: 'No raw images leave the device. The platform only receives status and events.', zh: '原始影像不會離開裝置。平台只收到狀態與事件。', next: 'n6-b' },
+          { en: 'I understand the concern. Would you like me to send you the details by email?', zh: '我了解你的擔心。你要不要我用 email 把細節寄給你？', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n5-b',
+        theyEn: 'About twelve residents. Does it send pictures of my residents somewhere?',
+        theyZh: '大約十二位住民。它會把住民的照片傳到哪裡去嗎？',
+        choices: [
+          { en: 'No. It processes everything on the device and sends only event and status data.', zh: '不會。它在裝置上處理所有資料，只送出事件與狀態資料。', next: 'n6-a' },
+          { en: 'No raw images leave the device. The platform only receives status and events.', zh: '原始影像不會離開裝置。平台只收到狀態與事件。', next: 'n6-b' },
+          { en: 'I understand the concern. Would you like me to send you the details by email?', zh: '我了解你的擔心。你要不要我用 email 把細節寄給你？', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n5-c',
+        theyEn: 'Daily routines, mostly. Does it send pictures of my residents somewhere?',
+        theyZh: '主要是日常作息。它會把住民的照片傳到哪裡去嗎？',
+        choices: [
+          { en: 'No. It processes everything on the device and sends only event and status data.', zh: '不會。它在裝置上處理所有資料，只送出事件與狀態資料。', next: 'n6-a' },
+          { en: 'No raw images leave the device. The platform only receives status and events.', zh: '原始影像不會離開裝置。平台只收到狀態與事件。', next: 'n6-b' },
+          { en: 'I understand the concern. Would you like me to send you the details by email?', zh: '我了解你的擔心。你要不要我用 email 把細節寄給你？', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n6-a',
+        theyEn: "Good. Privacy matters to me. Can it send an alert if someone doesn't move for a long time?",
+        theyZh: '很好，隱私對我很重要。如果有人很久都沒動，它可以發出警報嗎？',
+        choices: [
+          { en: 'Yes. You can set an inactivity alert on the platform.', zh: '可以。你可以在平台上設定「太久沒活動」的警報。', next: 'n7-a' },
+          { en: 'Yes. The platform also keeps daily and weekly activity records.', zh: '可以。平台也有每日與每週的活動紀錄。', next: 'n7-b' },
+          { en: 'Yes. The alert is configurable, so you decide what "too long" means.', zh: '可以。警報是可設定的，所以「太久」由你決定。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-b',
+        theyEn: "That is a relief. Can it send an alert if someone doesn't move for a long time?",
+        theyZh: '這樣我就放心了。如果有人很久都沒動，它可以發出警報嗎？',
+        choices: [
+          { en: 'Yes. You can set an inactivity alert on the platform.', zh: '可以。你可以在平台上設定「太久沒活動」的警報。', next: 'n7-a' },
+          { en: 'Yes. The platform also keeps daily and weekly activity records.', zh: '可以。平台也有每日與每週的活動紀錄。', next: 'n7-b' },
+          { en: 'Yes. The alert is configurable, so you decide what "too long" means.', zh: '可以。警報是可設定的，所以「太久」由你決定。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-c',
+        theyEn: "Yes, please. Can it send an alert if someone doesn't move for a long time?",
+        theyZh: '好，麻煩你。如果有人很久都沒動，它可以發出警報嗎？',
+        choices: [
+          { en: 'Yes. You can set an inactivity alert on the platform.', zh: '可以。你可以在平台上設定「太久沒活動」的警報。', next: 'n7-a' },
+          { en: 'Yes. The platform also keeps daily and weekly activity records.', zh: '可以。平台也有每日與每週的活動紀錄。', next: 'n7-b' },
+          { en: 'Yes. The alert is configurable, so you decide what "too long" means.', zh: '可以。警報是可設定的，所以「太久」由你決定。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n7-a',
+        theyEn: 'Good, that is what I need. Can I take some information home to read?',
+        theyZh: '好，這正是我需要的。我可以帶一些資料回去看嗎？',
+        choices: [
+          { en: "Of course. Here's my card, and I'll email you the details.", zh: '當然。這是我的名片，我會用 email 寄細節給你。', next: 'n8-a' },
+          { en: "I'll send you the datasheet after the show. What's your email?", zh: '展覽結束後我會寄資料表給你。你的 email 是什麼？', next: 'n8-b' },
+          { en: 'Sure. May I scan your badge? I will send everything next week.', zh: '好。我可以掃你的識別證嗎？我下週會寄出所有資料。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-b',
+        theyEn: 'Records too. Nice. Can I take some information home to read?',
+        theyZh: '還有紀錄，不錯。我可以帶一些資料回去看嗎？',
+        choices: [
+          { en: "Of course. Here's my card, and I'll email you the details.", zh: '當然。這是我的名片，我會用 email 寄細節給你。', next: 'n8-a' },
+          { en: "I'll send you the datasheet after the show. What's your email?", zh: '展覽結束後我會寄資料表給你。你的 email 是什麼？', next: 'n8-b' },
+          { en: 'Sure. May I scan your badge? I will send everything next week.', zh: '好。我可以掃你的識別證嗎？我下週會寄出所有資料。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-c',
+        theyEn: 'That is flexible. Can I take some information home to read?',
+        theyZh: '很有彈性。我可以帶一些資料回去看嗎？',
+        choices: [
+          { en: "Of course. Here's my card, and I'll email you the details.", zh: '當然。這是我的名片，我會用 email 寄細節給你。', next: 'n8-a' },
+          { en: "I'll send you the datasheet after the show. What's your email?", zh: '展覽結束後我會寄資料表給你。你的 email 是什麼？', next: 'n8-b' },
+          { en: 'Sure. May I scan your badge? I will send everything next week.', zh: '好。我可以掃你的識別證嗎？我下週會寄出所有資料。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n8-a',
+        theyEn: 'Thank you. One last thing: how much does it cost?',
+        theyZh: '謝謝你。最後一件事：這要多少錢？',
+        choices: [
+          { en: "It depends on volume. I'll send you a quotation after the show.", zh: '這要看數量。展覽結束後我會寄報價單給你。', next: 'n9-a' },
+          { en: 'May I have your card? I will prepare a quotation with your numbers.', zh: '可以給我你的名片嗎？我會依你的數量準備報價單。', next: 'n9-b' },
+          { en: "I'd like to give you a correct answer. Let me check and reply by Friday.", zh: '我想給你正確的答案。我確認後週五前回覆。', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n8-b',
+        theyEn: 'I will write it down for you. One last thing: how much does it cost?',
+        theyZh: '我寫給你。最後一件事：這要多少錢？',
+        choices: [
+          { en: "It depends on volume. I'll send you a quotation after the show.", zh: '這要看數量。展覽結束後我會寄報價單給你。', next: 'n9-a' },
+          { en: 'May I have your card? I will prepare a quotation with your numbers.', zh: '可以給我你的名片嗎？我會依你的數量準備報價單。', next: 'n9-b' },
+          { en: "I'd like to give you a correct answer. Let me check and reply by Friday.", zh: '我想給你正確的答案。我確認後週五前回覆。', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n8-c',
+        theyEn: 'Sure. One last thing: how much does it cost?',
+        theyZh: '好。最後一件事：這要多少錢？',
+        choices: [
+          { en: "It depends on volume. I'll send you a quotation after the show.", zh: '這要看數量。展覽結束後我會寄報價單給你。', next: 'n9-a' },
+          { en: 'May I have your card? I will prepare a quotation with your numbers.', zh: '可以給我你的名片嗎？我會依你的數量準備報價單。', next: 'n9-b' },
+          { en: "I'd like to give you a correct answer. Let me check and reply by Friday.", zh: '我想給你正確的答案。我確認後週五前回覆。', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n9-a',
+        theyEn: 'Okay, thanks. Thank you. This was very helpful.',
+        theyZh: '好，謝謝。謝謝你。這真的很有幫助。',
+        choices: [
+          { en: 'Thank you for stopping by, Sara.', zh: '謝謝你過來看看，Sara。', next: null },
+          { en: 'It was great talking with you, Sara.', zh: '跟你聊天很愉快，Sara。', next: null },
+          { en: 'Enjoy the rest of the show!', zh: '祝你逛展愉快！', next: null },
+        ],
+      },
+      {
+        id: 'n9-b',
+        theyEn: 'Of course. Thank you. This was very helpful.',
+        theyZh: '當然。謝謝你。這真的很有幫助。',
+        choices: [
+          { en: 'Thank you for stopping by, Sara.', zh: '謝謝你過來看看，Sara。', next: null },
+          { en: 'It was great talking with you, Sara.', zh: '跟你聊天很愉快，Sara。', next: null },
+          { en: 'Enjoy the rest of the show!', zh: '祝你逛展愉快！', next: null },
+        ],
+      },
+      {
+        id: 'n9-c',
+        theyEn: 'Fine, I can wait. Thank you. This was very helpful.',
+        theyZh: '好，我可以等。謝謝你。這真的很有幫助。',
+        choices: [
+          { en: 'Thank you for stopping by, Sara.', zh: '謝謝你過來看看，Sara。', next: null },
+          { en: 'It was great talking with you, Sara.', zh: '跟你聊天很愉快，Sara。', next: null },
+          { en: 'Enjoy the rest of the show!', zh: '祝你逛展愉快！', next: null },
+        ],
+      },
+    ],
+  },
+  freeTalk: {
+    prompt: '想像兩位客人同時來問問題。用英文說 30 秒：請其中一位稍等、回答第一位的問題、把技術問題轉給同事，再回頭招呼等待的客人。',
+    hints: ["Could you give me one moment? I'll be right with you.", "I'll introduce you to ___ by email.", 'Thanks for waiting. ___.'],
+  },
+  youtube: {
+    label: '想多聽一點：同時應付多位客人',
+    url: 'https://www.youtube.com/results?search_query=handling+multiple+customers+english+phrases+customer+service',
+  },
+}

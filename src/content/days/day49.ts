@@ -1,0 +1,388 @@
+import type { Day } from '../types'
+
+export const day49: Day = {
+  day: 49,
+  title: '客人想談合作與代理',
+  scene: '展覽攤位，Lukas 想在德國代理，也問 OEM',
+  emoji: '🤝',
+  goal: '請想談合作的客人坐下，問清楚他的生意，不亂承諾代理條件，並約好展覽後的會議。',
+  phrases: [
+    { id: 'd49-1', en: 'Please, have a seat.', zh: '請坐。', note: '客人想認真談的時候，請他坐下，氣氛會從「逛展」變成「洽談」。' },
+    { id: 'd49-2', en: 'Could you tell me about your business?', zh: '可以跟我說說你的生意嗎？', note: '洽談的第一個問題。先聽他的客戶是誰、賣什麼，再決定怎麼介紹。' },
+    { id: 'd49-3', en: 'Which customers do you sell to?', zh: '你的客人是哪一類？', note: '想知道對方有沒有通路。可以換成 Which markets do you cover?' },
+    { id: 'd49-4', en: 'We do offer OEM and private label.', zh: '我們有提供 OEM 和私牌服務。', note: 'OEM 是用你的品牌賣我們做的產品，private label 就是私牌，客人常會一起問。範圍與條件不要自己承諾。' },
+    { id: 'd49-5', en: "Let's set up a meeting after the show.", zh: '我們在展覽後約一場會議吧。', note: '展覽現場時間有限，認真的客人就約展後會議。接著說時間與方式（線上或實體）。' },
+  ],
+  dialogue: {
+    title: 'Lukas 想在德國代理，也想要自己的品牌',
+    lines: [
+      { who: 'them', en: "Hello, I'm Lukas Weber from Weber Smart Home, in Germany. Do you have a moment?", zh: '你好，我是 Lukas Weber，來自德國的 Weber Smart Home。你有空嗎？' },
+      { who: 'you', en: 'Of course, Lukas! Please, have a seat.', zh: '當然，Lukas！請坐。' },
+      { who: 'them', en: "Thank you. I'd like to talk about working together.", zh: '謝謝。我想談談合作。' },
+      { who: 'you', en: 'Great. Could you tell me about your business first?', zh: '太好了。可以先跟我說說你的生意嗎？' },
+      { who: 'them', en: 'We install smart home systems for homeowners, mostly in southern Germany.', zh: '我們幫屋主安裝智慧家居系統，大多在德國南部。' },
+      { who: 'you', en: 'I see. Which customers do you sell to?', zh: '我懂了。你的客人是哪一類？' },
+      { who: 'them', en: 'Mostly families, and some people who have older parents living alone.', zh: '主要是家庭，也有一些家裡有獨居長輩的人。' },
+      { who: 'you', en: 'That fits our presence sensor. It detects when someone is in the room, even when they sit still.', zh: '那很適合我們的人體存在感測器。就算人坐著不動，它也偵測得到房間裡有人。' },
+      { who: 'them', en: 'Interesting. We would like to sell these under our own brand. Is that possible?', zh: '有意思。我們想用自己的品牌來賣。這可以嗎？' },
+      { who: 'you', en: 'Yes. We do offer OEM and private label.', zh: '可以。我們有提供 OEM 和私牌服務。' },
+      { who: 'them', en: 'Good. Could we become your distributor in Germany?', zh: '好。我們可以成為你們在德國的經銷商嗎？' },
+      { who: 'you', en: "Thank you for your interest. Distribution terms are decided by my manager. I'll discuss it with my manager and reply.", zh: '謝謝你的興趣。經銷條件是由我的主管決定的。我會跟主管討論後回覆你。' },
+      { who: 'them', en: 'Understood. What do you need from us?', zh: '了解。你需要我們提供什麼？' },
+      { who: 'you', en: 'It would help to know your yearly volume estimate and the customers you plan to reach.', zh: '如果能知道你們一年的數量預估，以及打算接觸的客戶，會很有幫助。' },
+      { who: 'them', en: 'We can prepare that. What about the price per unit?', zh: '我們可以準備。那單價呢？' },
+      { who: 'you', en: "It depends on volume. I'll include it in a quotation after the show.", zh: '這要看數量。展覽結束後，我會把它寫進報價單。' },
+      { who: 'them', en: 'Fine. Does it work with other smart home platforms?', zh: '好。它可以跟其他智慧家居平台一起用嗎？' },
+      { who: 'you', en: "Good question. The platform has an API for third-party systems. I'll check the details with our engineers.", zh: '好問題。平台有 API 可以串接第三方系統。細節我會跟工程師確認。' },
+      { who: 'them', en: 'Okay. Can we meet again after the show?', zh: '好。展覽後我們可以再碰面嗎？' },
+      { who: 'you', en: "Yes. Let's set up a meeting after the show. Does next week work?", zh: '可以。我們在展覽後約一場會議吧。下週可以嗎？' },
+      { who: 'them', en: 'Next week works. Online is fine.', zh: '下週可以。線上就好。' },
+      { who: 'you', en: 'Wonderful. May I have your card and email?', zh: '太好了。可以給我你的名片和 email 嗎？' },
+      { who: 'them', en: 'Of course. Here you go.', zh: '當然。給你。' },
+      { who: 'you', en: "Thank you, Lukas. I'll send you an invitation.", zh: '謝謝你，Lukas。我會寄邀請給你。' },
+    ],
+  },
+  quiz: [
+    {
+      q: 'Lukas 是做什麼的？',
+      options: ['美國長照機構主管', '德國智慧家居安裝商', '澳洲經銷商業務'],
+      answer: 1,
+    },
+    {
+      q: '除了代理之外，Lukas 還問了什麼？',
+      options: ['能不能用他們自己的品牌賣', '能不能免費送一批樣品', '能不能一起辦展覽'],
+      answer: 0,
+    },
+    {
+      q: 'Lukas 問可不可以當德國經銷商，Queeni 怎麼回答？',
+      options: ['馬上答應給他獨家代理', '說公司不找經銷商', '說條件由主管決定，她討論後回覆'],
+      answer: 2,
+    },
+    {
+      q: '這段對話最後的下一步是什麼？',
+      options: ['Lukas 當場簽約', '展覽後約一場線上會議', 'Queeni 去德國拜訪他'],
+      answer: 1,
+    },
+  ],
+  roleplay: {
+    intro: '一位德國客人 Lukas Weber 走進攤位，他的公司 Weber Smart Home 是德國的智慧家居安裝商。他想談在德國代理，也問能不能用自己的品牌賣。你要請他坐下、了解他的生意，代理條件不亂承諾，最後約好展覽後的會議。',
+    start: 'n1',
+    outro: '做得好！談合作時，業務的重點不是當場答應，而是聽清楚對方的生意、說清楚「條件要主管決定」、再約好下一次會議。能做的承諾只有「我會回覆」，而你做到了。',
+    nodes: [
+      {
+        id: 'n1',
+        theyEn: "Hello, I'm Lukas Weber from Weber Smart Home, in Germany. I'd like to talk about working together.",
+        theyZh: '你好，我是 Lukas Weber，來自德國的 Weber Smart Home。我想談談合作。',
+        choices: [
+          { en: 'Of course, Lukas! Please, have a seat.', zh: '當然，Lukas！請坐。', next: 'n2-a' },
+          { en: "Welcome! I'm Queeni from Good Way. Could you tell me about your business first?", zh: '歡迎！我是 Good Way 的 Queeni。可以先跟我說說你的生意嗎？', next: 'n2-b' },
+          { en: 'Nice to meet you! Would you like some water before we start?', zh: '很高興認識你！開始前要不要先喝點水？', next: 'n2-c' },
+        ],
+      },
+      {
+        id: 'n2-a',
+        theyEn: 'Thank you. We install smart home systems for homeowners, mostly in southern Germany.',
+        theyZh: '謝謝。我們幫屋主安裝智慧家居系統，大多在德國南部。',
+        choices: [
+          { en: 'Which customers do you sell to?', zh: '你的客人是哪一類？', next: 'n3-a' },
+          { en: 'How many installations do you do in a year?', zh: '你們一年大概做多少案子？', next: 'n3-b' },
+          { en: 'What products do you install now?', zh: '你們現在安裝哪些產品？', next: 'n3-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep2' },
+        ],
+      },
+      {
+        id: 'n2-b',
+        theyEn: 'Sure, happy to. We install smart home systems for homeowners, mostly in southern Germany.',
+        theyZh: '好，很樂意。我們幫屋主安裝智慧家居系統，大多在德國南部。',
+        choices: [
+          { en: 'Which customers do you sell to?', zh: '你的客人是哪一類？', next: 'n3-a' },
+          { en: 'How many installations do you do in a year?', zh: '你們一年大概做多少案子？', next: 'n3-b' },
+          { en: 'What products do you install now?', zh: '你們現在安裝哪些產品？', next: 'n3-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep2' },
+        ],
+      },
+      {
+        id: 'n2-c',
+        theyEn: 'Thanks, that is kind. I walked a lot today. We install smart home systems for homeowners, mostly in southern Germany.',
+        theyZh: '謝謝，你人真好。我今天走了很多路。我們幫屋主安裝智慧家居系統，大多在德國南部。',
+        choices: [
+          { en: 'Which customers do you sell to?', zh: '你的客人是哪一類？', next: 'n3-a' },
+          { en: 'How many installations do you do in a year?', zh: '你們一年大概做多少案子？', next: 'n3-b' },
+          { en: 'What products do you install now?', zh: '你們現在安裝哪些產品？', next: 'n3-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep2' },
+        ],
+      },
+      {
+        id: 'rep2',
+        theyEn: 'I said, we install smart home systems for homeowners, mostly in southern Germany.',
+        theyZh: '我說的是，我們幫屋主安裝智慧家居系統，大多在德國南部。',
+        choices: [
+          { en: 'Which customers do you sell to?', zh: '你的客人是哪一類？', next: 'n3-a' },
+          { en: 'How many installations do you do in a year?', zh: '你們一年大概做多少案子？', next: 'n3-b' },
+          { en: 'What products do you install now?', zh: '你們現在安裝哪些產品？', next: 'n3-c' },
+        ],
+      },
+      {
+        id: 'n3-a',
+        theyEn: 'Mostly families, and people with older parents. Your sensors look interesting for our customers.',
+        theyZh: '主要是家庭，還有家裡有長輩的人。你們的感測器對我們的客人看起來很有意思。',
+        choices: [
+          { en: 'The presence sensor detects someone in the room, even when they sit still.', zh: '人體存在感測器就算人坐著不動，也偵測得到房間裡有人。', next: 'n4-a' },
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n4-b' },
+          { en: 'There is also a fall sensor, for older family members living alone.', zh: '我們也有跌倒偵測器，適合獨居的長輩。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-b',
+        theyEn: 'Around three hundred projects a year. Your sensors look interesting for our customers.',
+        theyZh: '一年大約三百個案子。你們的感測器對我們的客人看起來很有意思。',
+        choices: [
+          { en: 'The presence sensor detects someone in the room, even when they sit still.', zh: '人體存在感測器就算人坐著不動，也偵測得到房間裡有人。', next: 'n4-a' },
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n4-b' },
+          { en: 'There is also a fall sensor, for older family members living alone.', zh: '我們也有跌倒偵測器，適合獨居的長輩。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n3-c',
+        theyEn: "Lighting, heating, and security. We don't have a care product yet. Your sensors look interesting for our customers.",
+        theyZh: '照明、暖氣和保全。我們還沒有照護類的產品。你們的感測器對我們的客人看起來很有意思。',
+        choices: [
+          { en: 'The presence sensor detects someone in the room, even when they sit still.', zh: '人體存在感測器就算人坐著不動，也偵測得到房間裡有人。', next: 'n4-a' },
+          { en: 'It can tell people from cats and dogs.', zh: '它分得出人和貓、狗。', next: 'n4-b' },
+          { en: 'There is also a fall sensor, for older family members living alone.', zh: '我們也有跌倒偵測器，適合獨居的長輩。', next: 'n4-c' },
+        ],
+      },
+      {
+        id: 'n4-a',
+        theyEn: 'That is useful for living rooms. Can we sell these under our own brand?',
+        theyZh: '這對客廳很實用。我們可以用自己的品牌賣這些產品嗎？',
+        choices: [
+          { en: 'Yes. We do offer OEM and private label.', zh: '可以。我們有提供 OEM 和私牌服務。', next: 'n5-a' },
+          { en: 'Yes. We offer ODM too. What would you like to customize?', zh: '可以。我們也提供 ODM。你想客製什麼？', next: 'n5-b' },
+          { en: 'That is possible. How many units do you have in mind?', zh: '這是可以談的。你心裡想的數量是多少？', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n4-b',
+        theyEn: 'Many of our customers have dogs. Can we sell these under our own brand?',
+        theyZh: '我們很多客人都有養狗。我們可以用自己的品牌賣這些產品嗎？',
+        choices: [
+          { en: 'Yes. We do offer OEM and private label.', zh: '可以。我們有提供 OEM 和私牌服務。', next: 'n5-a' },
+          { en: 'Yes. We offer ODM too. What would you like to customize?', zh: '可以。我們也提供 ODM。你想客製什麼？', next: 'n5-b' },
+          { en: 'That is possible. How many units do you have in mind?', zh: '這是可以談的。你心裡想的數量是多少？', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n4-c',
+        theyEn: 'A fall sensor too. Our customers will like that. Can we sell these under our own brand?',
+        theyZh: '還有跌倒偵測器。我們的客人會喜歡。我們可以用自己的品牌賣這些產品嗎？',
+        choices: [
+          { en: 'Yes. We do offer OEM and private label.', zh: '可以。我們有提供 OEM 和私牌服務。', next: 'n5-a' },
+          { en: 'Yes. We offer ODM too. What would you like to customize?', zh: '可以。我們也提供 ODM。你想客製什麼？', next: 'n5-b' },
+          { en: 'That is possible. How many units do you have in mind?', zh: '這是可以談的。你心裡想的數量是多少？', next: 'n5-c' },
+        ],
+      },
+      {
+        id: 'n5-a',
+        theyEn: 'Good. That is important for us. Could we become your distributor in Germany?',
+        theyZh: '很好。這對我們很重要。我們可以成為你們在德國的經銷商嗎？',
+        choices: [
+          { en: "Thank you for your interest. My manager decides the distribution terms. I'll discuss it and reply.", zh: '謝謝你的興趣。經銷條件是我的主管決定的。我會討論後回覆你。', next: 'n6-a' },
+          { en: 'I am glad to hear that. What would you need from us to start?', zh: '很高興聽到這個。你需要我們提供什麼才能開始？', next: 'n6-b' },
+          { en: 'Do you sell to other distributors, or directly to installers?', zh: '你們是賣給其他經銷商，還是直接賣給安裝商？', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n5-b',
+        theyEn: 'Mainly the logo and the packaging. Could we become your distributor in Germany?',
+        theyZh: '主要是標誌和包裝。我們可以成為你們在德國的經銷商嗎？',
+        choices: [
+          { en: "Thank you for your interest. My manager decides the distribution terms. I'll discuss it and reply.", zh: '謝謝你的興趣。經銷條件是我的主管決定的。我會討論後回覆你。', next: 'n6-a' },
+          { en: 'I am glad to hear that. What would you need from us to start?', zh: '很高興聽到這個。你需要我們提供什麼才能開始？', next: 'n6-b' },
+          { en: 'Do you sell to other distributors, or directly to installers?', zh: '你們是賣給其他經銷商，還是直接賣給安裝商？', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n5-c',
+        theyEn: 'A few hundred to start, maybe. Could we become your distributor in Germany?',
+        theyZh: '也許先幾百台。我們可以成為你們在德國的經銷商嗎？',
+        choices: [
+          { en: "Thank you for your interest. My manager decides the distribution terms. I'll discuss it and reply.", zh: '謝謝你的興趣。經銷條件是我的主管決定的。我會討論後回覆你。', next: 'n6-a' },
+          { en: 'I am glad to hear that. What would you need from us to start?', zh: '很高興聽到這個。你需要我們提供什麼才能開始？', next: 'n6-b' },
+          { en: 'Do you sell to other distributors, or directly to installers?', zh: '你們是賣給其他經銷商，還是直接賣給安裝商？', next: 'n6-c' },
+        ],
+      },
+      {
+        id: 'n6-a',
+        theyEn: 'Understood. That is fair. What do you need from me to move forward?',
+        theyZh: '了解，這很合理。要往前推進，你需要我提供什麼？',
+        choices: [
+          { en: 'Your yearly volume estimate would help.', zh: '你們一年的數量預估會很有幫助。', next: 'n7-a' },
+          { en: 'A short description of your customers and markets.', zh: '一份簡短的客戶與市場說明。', next: 'n7-b' },
+          { en: 'Your company profile and website, so I can brief my manager.', zh: '你們的公司簡介和網站，我好向主管說明。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-b',
+        theyEn: 'Samples, product information, and some marketing material. What do you need from me to move forward?',
+        theyZh: '樣品、產品資料，還有一些行銷素材。要往前推進，你需要我提供什麼？',
+        choices: [
+          { en: 'Your yearly volume estimate would help.', zh: '你們一年的數量預估會很有幫助。', next: 'n7-a' },
+          { en: 'A short description of your customers and markets.', zh: '一份簡短的客戶與市場說明。', next: 'n7-b' },
+          { en: 'Your company profile and website, so I can brief my manager.', zh: '你們的公司簡介和網站，我好向主管說明。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n6-c',
+        theyEn: 'Directly to installers and homeowners. What do you need from me to move forward?',
+        theyZh: '直接賣給安裝商和屋主。要往前推進，你需要我提供什麼？',
+        choices: [
+          { en: 'Your yearly volume estimate would help.', zh: '你們一年的數量預估會很有幫助。', next: 'n7-a' },
+          { en: 'A short description of your customers and markets.', zh: '一份簡短的客戶與市場說明。', next: 'n7-b' },
+          { en: 'Your company profile and website, so I can brief my manager.', zh: '你們的公司簡介和網站，我好向主管說明。', next: 'n7-c' },
+        ],
+      },
+      {
+        id: 'n7-a',
+        theyEn: 'I can prepare that. And what about the price per unit?',
+        theyZh: '我可以準備。那單價是多少？',
+        choices: [
+          { en: "It depends on volume. I'll include it in a quotation after the show.", zh: '這要看數量。展覽結束後我會寫進報價單。', next: 'n8-a' },
+          { en: 'May I have your card? I will prepare a quotation with your numbers.', zh: '可以給我你的名片嗎？我會依你的數量準備報價單。', next: 'n8-b' },
+          { en: "I can't give a price today. My manager needs to approve it, and I will reply.", zh: '我今天不能報價。需要主管核准，我會再回覆你。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-b',
+        theyEn: 'No problem. And what about the price per unit?',
+        theyZh: '沒問題。那單價是多少？',
+        choices: [
+          { en: "It depends on volume. I'll include it in a quotation after the show.", zh: '這要看數量。展覽結束後我會寫進報價單。', next: 'n8-a' },
+          { en: 'May I have your card? I will prepare a quotation with your numbers.', zh: '可以給我你的名片嗎？我會依你的數量準備報價單。', next: 'n8-b' },
+          { en: "I can't give a price today. My manager needs to approve it, and I will reply.", zh: '我今天不能報價。需要主管核准，我會再回覆你。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n7-c',
+        theyEn: "Sure, I'll send them. And what about the price per unit?",
+        theyZh: '好，我會寄給你。那單價是多少？',
+        choices: [
+          { en: "It depends on volume. I'll include it in a quotation after the show.", zh: '這要看數量。展覽結束後我會寫進報價單。', next: 'n8-a' },
+          { en: 'May I have your card? I will prepare a quotation with your numbers.', zh: '可以給我你的名片嗎？我會依你的數量準備報價單。', next: 'n8-b' },
+          { en: "I can't give a price today. My manager needs to approve it, and I will reply.", zh: '我今天不能報價。需要主管核准，我會再回覆你。', next: 'n8-c' },
+        ],
+      },
+      {
+        id: 'n8-a',
+        theyEn: 'Fine. Do the sensors work with other smart home platforms?',
+        theyZh: '好。這些感測器可以跟其他智慧家居平台一起用嗎？',
+        choices: [
+          { en: "The platform has an API for third-party systems. I'll check the details with our engineers.", zh: '平台有 API 可以串接第三方系統。細節我會跟工程師確認。', next: 'n9-a' },
+          { en: "Good question. I don't want to guess. May I reply after I ask our engineers?", zh: '好問題。我不想亂猜。可以等我問過工程師再回覆嗎？', next: 'n9-b' },
+          { en: 'Which platform do you use? I will pass the question to my colleague Kevin.', zh: '你們用哪個平台？我會把問題轉給同事 Kevin。', next: 'n9-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep8' },
+        ],
+      },
+      {
+        id: 'n8-b',
+        theyEn: 'Of course. Do the sensors work with other smart home platforms?',
+        theyZh: '當然。這些感測器可以跟其他智慧家居平台一起用嗎？',
+        choices: [
+          { en: "The platform has an API for third-party systems. I'll check the details with our engineers.", zh: '平台有 API 可以串接第三方系統。細節我會跟工程師確認。', next: 'n9-a' },
+          { en: "Good question. I don't want to guess. May I reply after I ask our engineers?", zh: '好問題。我不想亂猜。可以等我問過工程師再回覆嗎？', next: 'n9-b' },
+          { en: 'Which platform do you use? I will pass the question to my colleague Kevin.', zh: '你們用哪個平台？我會把問題轉給同事 Kevin。', next: 'n9-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep8' },
+        ],
+      },
+      {
+        id: 'n8-c',
+        theyEn: 'I understand. Do the sensors work with other smart home platforms?',
+        theyZh: '我了解。這些感測器可以跟其他智慧家居平台一起用嗎？',
+        choices: [
+          { en: "The platform has an API for third-party systems. I'll check the details with our engineers.", zh: '平台有 API 可以串接第三方系統。細節我會跟工程師確認。', next: 'n9-a' },
+          { en: "Good question. I don't want to guess. May I reply after I ask our engineers?", zh: '好問題。我不想亂猜。可以等我問過工程師再回覆嗎？', next: 'n9-b' },
+          { en: 'Which platform do you use? I will pass the question to my colleague Kevin.', zh: '你們用哪個平台？我會把問題轉給同事 Kevin。', next: 'n9-c' },
+          { en: "Sorry, it's loud in here. Could you say that again?", zh: '不好意思，這裡好吵，可以再說一次嗎？', next: 'rep8' },
+        ],
+      },
+      {
+        id: 'rep8',
+        theyEn: 'I asked: do the sensors work with other smart home platforms?',
+        theyZh: '我問的是：這些感測器可以跟其他智慧家居平台一起用嗎？',
+        choices: [
+          { en: "The platform has an API for third-party systems. I'll check the details with our engineers.", zh: '平台有 API 可以串接第三方系統。細節我會跟工程師確認。', next: 'n9-a' },
+          { en: "Good question. I don't want to guess. May I reply after I ask our engineers?", zh: '好問題。我不想亂猜。可以等我問過工程師再回覆嗎？', next: 'n9-b' },
+          { en: 'Which platform do you use? I will pass the question to my colleague Kevin.', zh: '你們用哪個平台？我會把問題轉給同事 Kevin。', next: 'n9-c' },
+        ],
+      },
+      {
+        id: 'n9-a',
+        theyEn: 'Good, please do. Can we meet again after the show?',
+        theyZh: '好，麻煩你。展覽後我們可以再碰面嗎？',
+        choices: [
+          { en: "Yes. Let's set up a meeting after the show. Does next week work?", zh: '可以。我們在展覽後約一場會議吧。下週可以嗎？', next: 'n10-a' },
+          { en: 'Of course. Would you like to meet online or in person?', zh: '當然。你想線上還是實體見面？', next: 'n10-b' },
+          { en: 'Yes, please. May I scan your badge and send you an invitation?', zh: '好，麻煩你。我可以掃一下你的識別證，再寄邀請給你嗎？', next: 'n10-c' },
+        ],
+      },
+      {
+        id: 'n9-b',
+        theyEn: 'Of course. Can we meet again after the show?',
+        theyZh: '當然。展覽後我們可以再碰面嗎？',
+        choices: [
+          { en: "Yes. Let's set up a meeting after the show. Does next week work?", zh: '可以。我們在展覽後約一場會議吧。下週可以嗎？', next: 'n10-a' },
+          { en: 'Of course. Would you like to meet online or in person?', zh: '當然。你想線上還是實體見面？', next: 'n10-b' },
+          { en: 'Yes, please. May I scan your badge and send you an invitation?', zh: '好，麻煩你。我可以掃一下你的識別證，再寄邀請給你嗎？', next: 'n10-c' },
+        ],
+      },
+      {
+        id: 'n9-c',
+        theyEn: "A German one. I'll email you the name. Can we meet again after the show?",
+        theyZh: '一個德國的平台。我會 email 名稱給你。展覽後我們可以再碰面嗎？',
+        choices: [
+          { en: "Yes. Let's set up a meeting after the show. Does next week work?", zh: '可以。我們在展覽後約一場會議吧。下週可以嗎？', next: 'n10-a' },
+          { en: 'Of course. Would you like to meet online or in person?', zh: '當然。你想線上還是實體見面？', next: 'n10-b' },
+          { en: 'Yes, please. May I scan your badge and send you an invitation?', zh: '好，麻煩你。我可以掃一下你的識別證，再寄邀請給你嗎？', next: 'n10-c' },
+        ],
+      },
+      {
+        id: 'n10-a',
+        theyEn: 'Next week works. Thank you, Queeni. This was a good start.',
+        theyZh: '下週可以。謝謝你，Queeni。這是個好的開始。',
+        choices: [
+          { en: 'Thank you, Lukas! Talk soon.', zh: '謝謝你，Lukas！保持聯絡。', next: null },
+          { en: 'My pleasure. Enjoy the rest of the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'I look forward to our meeting.', zh: '我期待我們的會議。', next: null },
+        ],
+      },
+      {
+        id: 'n10-b',
+        theyEn: 'Online is fine. Thank you, Queeni. This was a good start.',
+        theyZh: '線上就好。謝謝你，Queeni。這是個好的開始。',
+        choices: [
+          { en: 'Thank you, Lukas! Talk soon.', zh: '謝謝你，Lukas！保持聯絡。', next: null },
+          { en: 'My pleasure. Enjoy the rest of the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'I look forward to our meeting.', zh: '我期待我們的會議。', next: null },
+        ],
+      },
+      {
+        id: 'n10-c',
+        theyEn: 'Sure. Thank you, Queeni. This was a good start.',
+        theyZh: '好。謝謝你，Queeni。這是個好的開始。',
+        choices: [
+          { en: 'Thank you, Lukas! Talk soon.', zh: '謝謝你，Lukas！保持聯絡。', next: null },
+          { en: 'My pleasure. Enjoy the rest of the show!', zh: '我的榮幸。祝你逛展愉快！', next: null },
+          { en: 'I look forward to our meeting.', zh: '我期待我們的會議。', next: null },
+        ],
+      },
+    ],
+  },
+  freeTalk: {
+    prompt: '想像德國客人說「我想在德國代理你們的產品，也想用自己的品牌」。用英文回應 30 秒：請他坐下、問他的生意、說明 OEM 與私牌，再說條件要主管決定、約展後會議。',
+    hints: ['Please, have a seat. Could you tell me about ___?', 'We do offer OEM and private label.', "My manager decides ___. Let's set up a meeting ___."],
+  },
+  youtube: {
+    label: '想多聽一點：談合作與代理的英語',
+    url: 'https://www.youtube.com/results?search_query=distributor+meeting+english+phrases+sales',
+  },
+}

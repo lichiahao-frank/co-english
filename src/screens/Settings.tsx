@@ -194,7 +194,7 @@ export default function Settings({ onBack }: { onBack: () => void }) {
         </Card>
 
         <p className="text-center text-[13px] text-ink-soft">
-          小Co 英語陪練・每天 20 分鐘
+          小Co 英語陪練・每天 20～25 分鐘
           <br />
           所有資料都存在這台裝置，不會上傳到任何地方
         </p>

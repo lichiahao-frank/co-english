@@ -7,7 +7,7 @@ import { useApp } from '../state/AppContext'
 import { putRecording, toDateKey } from '../state/storage'
 
 /**
- * 今日收尾：30 秒即興。
+ * 今日收尾：30 秒即興（第二個月的產品介紹、驗收日是 60 秒）。
  * 這段會存進手機，之後可以回頭聽——「聽見自己三週前的樣子」是最有效的鼓勵。
  */
 export default function Wrapup({ day, onDone }: { day: Day; onDone: () => void }) {
@@ -15,6 +15,7 @@ export default function Wrapup({ day, onDone }: { day: Day; onDone: () => void }
   const recorder = useRecorder()
   const [showHints, setShowHints] = useState(false)
   const [saved, setSaved] = useState(false)
+  const seconds = day.freeTalk.seconds ?? 30
 
   const toggle = async () => {
     if (recorder.state === 'recording') {
@@ -38,7 +39,7 @@ export default function Wrapup({ day, onDone }: { day: Day; onDone: () => void }
   return (
     <div className="flex flex-col gap-4">
       <CoSays mood={recorder.state === 'recording' ? 'listen' : 'happy'}>
-        最後一件事：<b>說 30 秒就好</b>。說得結巴、停下來想，都完全沒關係——
+        最後一件事：<b>說 {seconds} 秒就好</b>。說得結巴、停下來想，都完全沒關係——
         這段只有你自己會聽到。
       </CoSays>
 
@@ -66,7 +67,7 @@ export default function Wrapup({ day, onDone }: { day: Day; onDone: () => void }
       {recorder.state === 'unsupported' ? (
         <Card className="bg-carrot-soft border-carrot">
           <p className="text-[15px]">
-            這個瀏覽器不能錄音。沒關係，<b>直接對著自己說 30 秒</b>，
+            這個瀏覽器不能錄音。沒關係，<b>直接對著自己說 {seconds} 秒</b>，
             效果一樣——說出口才是重點。
           </p>
         </Card>
@@ -84,7 +85,7 @@ export default function Wrapup({ day, onDone }: { day: Day; onDone: () => void }
         >
           {recorder.state === 'recording'
             ? `🔴 錄音中 ${recorder.seconds} 秒（說完按這裡）`
-            : recorder.url ? '🔁 重錄一次' : '⏺ 開始錄 30 秒'}
+            : recorder.url ? '🔁 重錄一次' : `⏺ 開始錄 ${seconds} 秒`}
         </Button>
       )}
 

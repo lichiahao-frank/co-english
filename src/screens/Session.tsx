@@ -5,7 +5,7 @@ import Passport from '../components/Passport'
 import { Button, Card, Pill } from '../components/ui'
 import { getDay } from '../content'
 import { useApp } from '../state/AppContext'
-import { BADGES, MINI_STEPS, STEPS, STEP_META, type StepId } from '../state/store'
+import { BADGES, MINI_STEPS, monthOfDay, STEPS, STEP_META, stepMinutes, type StepId } from '../state/store'
 import Listening from './Listening'
 import RolePlay from './RolePlay'
 import Shadowing from './Shadowing'
@@ -124,8 +124,8 @@ export default function Session({ day: dayNum, mini, onExit }: Props) {
         )}
 
         <Card>
-          <p className="font-extrabold mb-3">旅行護照</p>
-          <Passport completedDays={completedDays} currentDay={progress.currentDay} />
+          <p className="font-extrabold mb-3">{monthOfDay(dayNum) === 1 ? '旅行護照' : '業務護照'}</p>
+          <Passport completedDays={completedDays} currentDay={progress.currentDay} month={monthOfDay(dayNum)} />
         </Card>
 
         <Button full onClick={onExit}>回首頁</Button>
@@ -161,7 +161,7 @@ export default function Session({ day: dayNum, mini, onExit }: Props) {
 
       <h1 className="text-[20px] font-extrabold mb-4">
         {meta.emoji} {meta.label}
-        <span className="text-[14px] font-normal text-ink-soft ml-2">約 {meta.minutes} 分鐘</span>
+        <span className="text-[14px] font-normal text-ink-soft ml-2">約 {stepMinutes(step, dayNum)} 分鐘</span>
       </h1>
 
       {step === 'warmup' && <Warmup onDone={handleStepDone} />}

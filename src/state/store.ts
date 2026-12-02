@@ -27,6 +27,25 @@ export const STEP_META: Record<StepId, { label: string; minutes: number; emoji: 
   wrapup: { label: '今日收尾', minutes: 2, emoji: '🌙' },
 }
 
+/** 第一個月 30 天旅遊英語＋第二個月 30 天業務英語 */
+export const TOTAL_DAYS = 60
+
+/** 第二個月起聽力拉長到 10 分鐘（Queeni 第一個月的回饋：聽力可以再長，25 分鐘也可以） */
+export function stepMinutes(step: StepId, day: number): number {
+  if (step === 'listening' && day > 30) return 10
+  return STEP_META[step].minutes
+}
+
+export function dayMinutes(day: number, mini = false): number {
+  if (mini) return 8
+  return STEPS.reduce((sum, s) => sum + stepMinutes(s, day), 0)
+}
+
+/** 第幾個月（1 或 2），護照一次只顯示一個月的 30 格 */
+export function monthOfDay(day: number): number {
+  return Math.ceil(Math.min(Math.max(day, 1), TOTAL_DAYS) / 30)
+}
+
 export const CARROT = { step: 5, dayBonus: 10, miniBonus: 6 }
 
 export const CITIES = [
@@ -34,7 +53,14 @@ export const CITIES = [
   { fromDay: 8, name: '洛杉磯', en: 'Los Angeles', emoji: '🌴' },
   { fromDay: 15, name: '紐約', en: 'New York', emoji: '🗽' },
   { fromDay: 22, name: '波士頓', en: 'Boston', emoji: '🍂' },
+  { fromDay: 31, name: '台北', en: 'Taipei', emoji: '🏙️' },
+  { fromDay: 38, name: '新加坡', en: 'Singapore', emoji: '🦁' },
+  { fromDay: 45, name: '東京', en: 'Tokyo', emoji: '🗼' },
+  { fromDay: 52, name: '杜塞道夫', en: 'Düsseldorf', emoji: '🏰' },
 ]
+
+/** 每座城市的最後一天：練完那天蓋城市徽章 */
+const CITY_LAST_DAYS = CITIES.map((_, i) => (CITIES[i + 1]?.fromDay ?? TOTAL_DAYS + 1) - 1)
 
 export const BUNNY_STAGES = [
   { carrots: 0, name: '小小Co', gear: 'none' },
@@ -42,6 +68,9 @@ export const BUNNY_STAGES = [
   { carrots: 170, name: '相機小Co', gear: 'camera' },
   { carrots: 320, name: '墨鏡小Co', gear: 'sunglasses' },
   { carrots: 520, name: '旅行達人小Co', gear: 'all' },
+  // 第二個月：業務英語。第一個月全勤大約 1050 根，第二個月再加約 1050 根
+  { carrots: 1300, name: '識別證小Co', gear: 'badge' },
+  { carrots: 1750, name: '業務達人小Co', gear: 'pro' },
 ] as const
 
 export type BunnyGear = (typeof BUNNY_STAGES)[number]['gear']
@@ -59,6 +88,11 @@ export const BADGES: Record<string, { name: string; desc: string; emoji: string 
   'city-2': { name: '抵達洛杉磯', desc: '完成第 14 天', emoji: '🌴' },
   'city-3': { name: '抵達紐約', desc: '完成第 21 天', emoji: '🗽' },
   'city-4': { name: '抵達波士頓', desc: '完成第 30 天', emoji: '🍂' },
+  'streak-60': { name: '連續 60 天', desc: '整整兩個月', emoji: '🏆' },
+  'city-5': { name: '業務基本功', desc: '完成第 37 天：在台北把產品講清楚', emoji: '🏙️' },
+  'city-6': { name: '會議室過關', desc: '完成第 44 天：新加坡 con-call', emoji: '🦁' },
+  'city-7': { name: '攤位達人', desc: '完成第 51 天：東京展覽', emoji: '🗼' },
+  'city-8': { name: '第一張訂單', desc: '完成第 60 天：杜塞道夫', emoji: '🏰' },
 }
 
 export type DayRecord = {
@@ -115,10 +149,17 @@ function hydrate(raw: unknown): Progress {
   const base = defaultProgress()
   if (!raw || typeof raw !== 'object') return base
   const p = raw as Partial<Progress>
+  const days = p.days ?? base.days
+  // 課程從 30 天加到 60 天之前，currentDay 最多只會到 30。
+  // 已經練完 Day 30 的人，打開之後要直接進到 Day 31。
+  const lastDone = Math.max(0, ...Object.entries(days)
+    .filter(([, r]) => r?.completedAt)
+    .map(([d]) => Number(d)))
   return {
     ...base,
     ...p,
-    days: p.days ?? base.days,
+    currentDay: Math.max(p.currentDay ?? 1, Math.min(TOTAL_DAYS, lastDone + 1)),
+    days,
     badges: p.badges ?? base.badges,
     srs: p.srs ?? base.srs,
     settings: { ...base.settings, ...(p.settings ?? {}) },
@@ -229,8 +270,8 @@ export function useProgressState() {
 
       const badges = new Set(p.badges)
       if (mini) badges.add('first-mini')
-      for (const n of [3, 7, 14, 30]) if (streak >= n) badges.add(`streak-${n}`)
-      ;[7, 14, 21, 30].forEach((d, i) => {
+      for (const n of [3, 7, 14, 30, 60]) if (streak >= n) badges.add(`streak-${n}`)
+      CITY_LAST_DAYS.forEach((d, i) => {
         if (day >= d) badges.add(`city-${i + 1}`)
       })
 
@@ -245,7 +286,7 @@ export function useProgressState() {
         bestStreak: Math.max(p.bestStreak, streak),
         restCards,
         lastPracticeDate: key,
-        currentDay: Math.max(p.currentDay, Math.min(30, day + 1)),
+        currentDay: Math.max(p.currentDay, Math.min(TOTAL_DAYS, day + 1)),
         srs: [...p.srs, ...added],
         badges: [...badges],
       }
